@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | GoGrocer</title>
+
+    <link rel="stylesheet" href="uts.1.css">
+    <script src="checkout.js" defer></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">GoGrocer<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="shopping.html">Shop</a>
+            <a href="cart.html">My Cart <span id="cartBadge">0</span></a>
+        </div>
+    </nav>
+
+    <!-- Checkout -->
+    <main class="checkout-section">
+        <h1>Self-Checkout</h1>
+        <p>Review your groceries and choose how you want to pay.</p>
+
+        <div class="checkout-layout">
+
+            <!-- Order Summary -->
+            <section class="checkout-summary">
+                <h2>Your Shopping Items</h2>
+                <div id="checkout-items"></div>
+
+                <div class="checkout-total">
+                    <span>Total Payment</span>
+                    <strong id="checkout-total">Rp 0</strong>
+                </div>
+            </section>
+
+            <!-- Payment Method -->
+            <section class="payment-panel">
+                <h2>Payment Method</h2>
+
+                <form id="checkout-form">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod"
+                               value="QRIS" checked>
+                        <span>
+                            <strong>QRIS</strong>
+                            <small>Scan to pay using a supported payment app</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod"
+                               value="E-Wallet">
+                        <span>
+                            <strong>E-Wallet</strong>
+                            <small>Demo payment option</small>
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod"
+                               value="Debit Card">
+                        <span>
+                            <strong>Debit Card</strong>
+                            <small>Demo payment option</small>
+                        </span>
+                    </label>
+
+                    <p class="demo-notice">
+                        Demo mode: no real payment will be processed.
+                    </p>
+
+                    <button type="submit" id="pay-button"
+                            class="place-order-btn">
+                        Confirm &amp; Pay
+                    </button>
+
+                    <a href="cart.html" class="back-to-cart">
+                        Back to Cart
+                    </a>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+</body>
+</html>

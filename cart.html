@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart | GoGrocer</title>
+
+    <link rel="stylesheet" href="uts.1.css">
+
+    <!-- QR Code Library -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        defer>
+    </script>
+
+    <script src="cart.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            GoGrocer<span>.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="index.html#scanner">Shop</a>
+            <a href="cart.html">
+                My Cart <span id="cartBadge">0</span>
+            </a>
+        </div>
+
+        <a href="index.html#scanner" class="checkout-button">
+            Continue Shopping
+        </a>
+    </nav>
+
+
+    <!-- CART PAGE -->
+    <main class="cart-section">
+
+        <!-- CART AND PAYMENT -->
+        <div id="cart-view" class="cart-container">
+
+            <header class="cart-heading">
+                <h1>My Shopping Cart</h1>
+                <p>
+                    Review your groceries and pay before leaving
+                    the supermarket.
+                </p>
+            </header>
+
+            <div class="cart-layout">
+
+                <!-- CART ITEMS -->
+                <section class="cart-panel">
+                    <h2>Your Items</h2>
+
+                    <div id="cart-items" class="cart-items"></div>
+
+                    <div class="cart-total">
+                        <span>Total Payment</span>
+                        <strong id="cart-total">Rp 0</strong>
+                    </div>
+                </section>
+
+
+                <!-- PAYMENT -->
+                <section class="payment-panel">
+                    <h2>Payment Method</h2>
+
+                    <form id="payment-form">
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="QRIS"
+                                    checked
+                                >
+                                <span>
+                                    <strong>QRIS</strong>
+                                    <small>
+                                        Simulated QRIS payment for this demo
+                                    </small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="E-Wallet"
+                                >
+                                <span>
+                                    <strong>E-Wallet</strong>
+                                    <small>Demo payment option</small>
+                                </span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Debit Card"
+                                >
+                                <span>
+                                    <strong>Debit Card</strong>
+                                    <small>Demo payment option</small>
+                                </span>
+                            </label>
+
+                        </div>
+
+                        <p class="demo-notice">
+                            This is a student project demo.
+                            No real payment will be processed.
+                        </p>
+
+                        <button
+                            type="submit"
+                            id="pay-button"
+                            class="pay-button"
+                            disabled
+                        >
+                            Confirm &amp; Pay
+                        </button>
+
+                    </form>
+
+                    <a
+                        href="index.html#scanner"
+                        class="continue-shopping"
+                    >
+                        Continue Shopping
+                    </a>
+                </section>
+
+            </div>
+        </div>
+
+
+        <!-- EXIT QR: HIDDEN UNTIL PAYMENT -->
+        <section id="exit-view" class="exit-card" hidden>
+
+            <div class="success-icon">✓</div>
+
+            <h2>Demo Payment Successful!</h2>
+
+            <p class="exit-instructions">
+                Show this exit QR code at the supermarket gate.
+            </p>
+
+            <div id="exit-qr" class="exit-qr"></div>
+
+            <div class="exit-details">
+                <p>
+                    <strong>Order ID:</strong>
+                    <span id="order-id"></span>
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    <span id="payment-method"></span>
+                </p>
+
+                <p>
+                    <strong>Total:</strong>
+                    <span id="order-total"></span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span>Demo payment successful</span>
+                </p>
+            </div>
+
+            <p class="exit-instructions">
+                Demo only: this QR code does not authorize
+                or open a real gate.
+            </p>
+
+            <a href="index.html" class="new-shopping-btn">
+                Back to Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>© 2026 GoGrocer. Smart shopping made simple.</p>
+        <p>Contact us: support@gogrocer.com</p>
+    </footer>
+
+</body>
+</html>

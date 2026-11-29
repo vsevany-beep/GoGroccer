@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoGrocer | Smart Supermarket Shopping</title>
+
+    <link rel="stylesheet" href="uts.1.css">
+    <script src="uts.1.js" defer></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">GoGrocer<span>.</span></a>
+
+        <button class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="index.html#scanner">Shop</a>
+            <a href="cart.html">My Cart <span id="cartBadge">0</span></a>
+        </div>
+
+        <a href="cart.html" class="checkout-button">My Cart</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to GoGrocer</h1>
+            <p>Your smarter supermarket shopping experience.</p>
+            <a href="#deals" class="hero-btn">Shop Now</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="hero.png" alt="Fresh groceries">
+        </div>
+    </section>
+
+  
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+
+        <div class="how-heading">
+            <p class="how-label">SIMPLE & CONVENIENT</p>
+            <h2>How GoGrocer Works</h2>
+            <p>
+                Shop smarter with a simple process, from scanning
+                your groceries to completing your checkout.
+            </p>
+        </div>
+
+        <div class="how-grid">
+
+            <!-- Step 1 -->
+            <div class="how-card">
+                <div class="how-icon">🛒</div>
+                <span class="how-number">STEP 01</span>
+                <h3>Browse Products</h3>
+                <p>
+                    Explore our product catalog and discover fresh
+                    groceries and special deals on the homepage.
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="how-card">
+                <div class="how-icon">▦</div>
+                <span class="how-number">STEP 02</span>
+                <h3>Scan Your Products</h3>
+                <p>
+                    Use the barcode scanner on the homepage or enter
+                    a barcode manually to add a matching product
+                    to your cart.
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="how-card">
+                <div class="how-icon">🧺</div>
+                <span class="how-number">STEP 03</span>
+                <h3>Review Your Cart</h3>
+                <p>
+                    Open My Cart to check your selected products,
+                    adjust quantities, remove items, and review
+                    your total.
+                </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="how-card">
+                <div class="how-icon">💳</div>
+                <span class="how-number">STEP 04</span>
+                <h3>Choose Payment</h3>
+                <p>
+                    Select your preferred payment option and follow
+                    the checkout instructions to complete your order.
+                </p>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="how-card">
+                <div class="how-icon">▣</div>
+                <span class="how-number">STEP 05</span>
+                <h3>Get Your Exit QR</h3>
+                <p>
+                    After the demo checkout, view your exit QR code.
+                    In a real supermarket, the payment and exit
+                    verification would need to be connected.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="how-cta">
+            <h3>Ready to start shopping?</h3>
+            <p>
+                Discover your everyday essentials and enjoy
+                a smarter grocery shopping experience.
+            </p>
+            <a href="#scanner" class="how-btn">Start Scanning</a>
+        </div>
+
+    </section>
+
+
+    <!-- TODAY'S DEALS -->
+    <section class="deals" id="deals">
+        <h2>Today's Deals</h2>
+        <p class="deals-subtitle">
+            Your everyday essentials, for less.
+        </p>
+
+        <div class="deals-grid">
+
+            <div class="deal-card" data-id="apple">
+                <img src="redApple.png" alt="Fresh Fuji apples">
+                <h3>Fresh Fuji Apples</h3>
+                <p class="discount">25% OFF</p>
+                <p class="price">Rp 30.000/kg</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="deal-card" data-id="milk">
+                <img src="freshmilk.png" alt="Fresh milk">
+                <h3>Fresh Milk</h3>
+                <p class="discount">15% OFF</p>
+                <p class="price">Rp 18.000</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="deal-card" data-id="bread">
+                <img src="bread.png" alt="Whole grain bread">
+                <h3>Whole Grain Bread</h3>
+                <p class="discount">10% OFF</p>
+                <p class="price">Rp 15.000</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+        </div>
+
+    </section>
+
+        <!-- Barcode Scanner Section -->
+    <section class="scanner-section" id="scanner">
+
+        <div class="scanner-heading">
+            <p class="scanner-label">SMART SHOPPING</p>
+            <h2>Scan Your Groceries</h2>
+            <p>
+                Scan a product's barcode to add it to your cart
+                automatically. No need to add products manually!
+            </p>
+        </div>
+
+        <div class="scanner-card">
+
+            <button type="button" id="start-scanner">
+                Start Camera Scanner
+            </button>
+
+            <div id="reader"></div>
+
+            <p class="scanner-divider">
+                OR ENTER BARCODE MANUALLY
+            </p>
+
+            <form id="barcode-form">
+                <input
+                    type="text"
+                    id="barcode-input"
+                    placeholder="Enter product barcode"
+                    required
+                >
+
+                <button type="submit">Add Product</button>
+            </form>
+
+            <p id="scanner-message" role="status" aria-live="polite">
+                Ready to scan your groceries.
+            </p>
+
+        </div>
+
+        <a href="cart.html" class="scanner-cart-link">
+            View Cart &amp; Pay
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>© 2026 GoGrocer. Your smarter supermarket shopping experience.</p>
+        <p>Contact us: support@gogrocer.com</p>
+    </footer>
+
+</body>
+</html>
