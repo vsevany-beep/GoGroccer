@@ -141,33 +141,39 @@
             Your everyday essentials, for less.
         </p>
 
-        <div class="deals-grid">
-
-            <div class="deal-card" data-id="apple">
-                <img src="redApple.png" alt="Fresh Fuji apples">
-                <h3>Fresh Fuji Apples</h3>
-                <p class="discount">25% OFF</p>
-                <p class="price">Rp 30.000/kg</p>
-                <button class="add-to-cart">Add to Cart</button>
+        <!-- Search bar -->
+        <div class="deals-search-wrap">
+            <div class="deals-search-box">
+                <span class="deals-search-icon" aria-hidden="true">🔍</span>
+                <input
+                    type="search"
+                    id="deals-search"
+                    class="deals-search-input"
+                    placeholder="Search products…"
+                    aria-label="Search products"
+                    autocomplete="off"
+                >
+                <button
+                    type="button"
+                    id="deals-search-clear"
+                    class="deals-search-clear"
+                    aria-label="Clear search"
+                >×</button>
             </div>
-
-            <div class="deal-card" data-id="milk">
-                <img src="freshmilk.png" alt="Fresh milk">
-                <h3>Fresh Milk</h3>
-                <p class="discount">15% OFF</p>
-                <p class="price">Rp 18.000</p>
-                <button class="add-to-cart">Add to Cart</button>
-            </div>
-
-            <div class="deal-card" data-id="bread">
-                <img src="bread.png" alt="Whole grain bread">
-                <h3>Whole Grain Bread</h3>
-                <p class="discount">10% OFF</p>
-                <p class="price">Rp 15.000</p>
-                <button class="add-to-cart">Add to Cart</button>
-            </div>
-
         </div>
+
+        <!-- Category filter tabs -->
+        <div id="category-tabs" class="category-tabs" role="group" aria-label="Filter by category">
+            <button type="button" class="cat-tab cat-tab--active" data-category="all"        aria-pressed="true" >All</button>
+            <button type="button" class="cat-tab"                 data-category="fruits"     aria-pressed="false">🍎 Fruits</button>
+            <button type="button" class="cat-tab"                 data-category="vegetables" aria-pressed="false">🥦 Vegetables</button>
+            <button type="button" class="cat-tab"                 data-category="dairy"      aria-pressed="false">🥛 Dairy</button>
+            <button type="button" class="cat-tab"                 data-category="bakery"     aria-pressed="false">🍞 Bakery</button>
+            <button type="button" class="cat-tab"                 data-category="beverages"  aria-pressed="false">🧃 Beverages</button>
+        </div>
+
+        <!-- Product grid — populated by uts.1.js -->
+        <div id="deals-grid" class="deals-grid"></div>
 
     </section>
 

@@ -1690,3 +1690,197 @@ a {
         transform: translateY(20px);
     }
 }
+
+/* ========================================
+   PRODUCT SEARCH & CATEGORY FILTER
+======================================== */
+
+/* ── Search bar wrapper ─────────────────────── */
+.deals-search-wrap {
+    max-width: 540px;
+    margin: 0 auto 24px;
+    padding: 0 16px;
+}
+
+.deals-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1.5px solid #d9d4eb;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.deals-search-box:focus-within {
+    border-color: #110072;
+    box-shadow: 0 0 0 3px rgba(17, 0, 114, 0.09);
+}
+
+.deals-search-icon {
+    flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.deals-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #110072;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.deals-search-input::placeholder {
+    color: #aaa;
+}
+
+/* Remove browser default search-cancel button */
+.deals-search-input::-webkit-search-cancel-button { display: none; }
+
+.deals-search-clear {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #aaa;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.deals-search-clear:hover {
+    background-color: #f0edf7;
+    color: #110072;
+}
+
+/* ── Category tabs ─────────────────────────── */
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 900px;
+    margin: 0 auto 32px;
+    padding: 0 16px;
+}
+
+.cat-tab {
+    padding: 8px 18px;
+    border: 1.5px solid #d9d4eb;
+    border-radius: 50px;
+    background-color: #ffffff;
+    color: #526358;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.cat-tab:hover {
+    border-color: #b9a9ff;
+    background-color: #faf9ff;
+    color: #110072;
+}
+
+.cat-tab--active {
+    border-color: #110072;
+    background-color: #110072;
+    color: #f4cf00;
+    box-shadow: 0 2px 8px rgba(17, 0, 114, 0.18);
+}
+
+.cat-tab--active:hover {
+    background-color: #29209a;
+    border-color: #29209a;
+    color: #f4cf00;
+}
+
+/* ── Empty state ───────────────────────────── */
+.deals-empty {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    color: #526358;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ── Product card placeholder (no image) ───── */
+.deal-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 210px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background-color: #f4f1e9;
+    font-size: 56px;
+    line-height: 1;
+}
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width: 600px) {
+    .deals-search-wrap {
+        padding: 0 4px;
+        margin-bottom: 18px;
+    }
+
+    .category-tabs {
+        gap: 6px;
+        margin-bottom: 24px;
+        padding: 0 4px;
+    }
+
+    .cat-tab {
+        padding: 7px 14px;
+        font-size: 13px;
+    }
+
+    .deal-card-placeholder {
+        height: 160px;
+        font-size: 48px;
+    }
+}
+
+/* ========================================
+   DEAL CARD PLACEHOLDER — per-category colours
+======================================== */
+.deal-card[data-category="fruits"]     .deal-card-placeholder { background-color: #fff4e6; }
+.deal-card[data-category="vegetables"] .deal-card-placeholder { background-color: #edf7ed; }
+.deal-card[data-category="dairy"]      .deal-card-placeholder { background-color: #f0f4ff; }
+.deal-card[data-category="bakery"]     .deal-card-placeholder { background-color: #fff8ee; }
+.deal-card[data-category="beverages"]  .deal-card-placeholder { background-color: #f0fbff; }
+
+/* Stock badge on card */
+.deal-card-stock {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: #f4f1e9;
+    color: #526358;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.deal-card-stock--low {
+    background-color: #fff3cd;
+    color: #856404;
+}

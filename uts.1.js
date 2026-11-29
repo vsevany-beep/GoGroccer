@@ -25,28 +25,100 @@ const dealProducts = {
         name: "Fresh Fuji Apples",
         price: 30000,
         stockCount: 10,
-        barcode: "08419247912648"
+        barcode: "08419247912648",
+        category: "fruits",
+        discount: "25% OFF"
     },
-
-    milk: {
-        id: "milk",
-        name: "Fresh Milk",
-        price: 18000,
-        barcode: "13423526346363"
-    },
-
-    bread: {
-        id: "bread",
-        name: "Whole Grain Bread",
-        price: 15000,
-        barcode: "1234567890123"
-    },
-
     banana: {
         id: "banana",
         name: "Banana",
         price: 18000,
-        barcode: "878655554"
+        stockCount: 25,
+        barcode: "878655554",
+        category: "fruits",
+        discount: "10% OFF"
+    },
+    spinach: {
+        id: "spinach",
+        name: "Fresh Spinach",
+        price: 12000,
+        stockCount: 15,
+        barcode: "8991234567890",
+        category: "vegetables"
+    },
+    carrot: {
+        id: "carrot",
+        name: "Organic Carrots",
+        price: 14000,
+        stockCount: 20,
+        barcode: "8997777123456",
+        category: "vegetables"
+    },
+    tomato: {
+        id: "tomato",
+        name: "Fresh Tomatoes",
+        price: 10000,
+        stockCount: 30,
+        barcode: "8993344556677",
+        category: "vegetables"
+    },
+    milk: {
+        id: "milk",
+        name: "Fresh Milk",
+        price: 18000,
+        stockCount: 20,
+        barcode: "13423526346363",
+        category: "dairy",
+        discount: "15% OFF"
+    },
+    yogurt: {
+        id: "yogurt",
+        name: "Plain Yogurt",
+        price: 22000,
+        stockCount: 8,
+        barcode: "8991122334455",
+        category: "dairy"
+    },
+    bread: {
+        id: "bread",
+        name: "Whole Grain Bread",
+        price: 15000,
+        stockCount: 18,
+        barcode: "1234567890123",
+        category: "bakery",
+        discount: "10% OFF"
+    },
+    croissant: {
+        id: "croissant",
+        name: "Butter Croissant",
+        price: 20000,
+        stockCount: 12,
+        barcode: "8998877665544",
+        category: "bakery"
+    },
+    donut: {
+        id: "donut",
+        name: "Glazed Donut",
+        price: 12000,
+        stockCount: 15,
+        barcode: "8996655443322",
+        category: "bakery"
+    },
+    orangejuice: {
+        id: "orangejuice",
+        name: "Orange Juice",
+        price: 25000,
+        stockCount: 10,
+        barcode: "8995544332211",
+        category: "beverages"
+    },
+    mineralwater: {
+        id: "mineralwater",
+        name: "Mineral Water",
+        price: 5000,
+        stockCount: 50,
+        barcode: "8991100220033",
+        category: "beverages"
     }
 };
 
@@ -105,14 +177,21 @@ function updateCartBadge() {
 
 function addToCart(productId) {
     const product = dealProducts[productId];
-
     if (!product) {
         showScannerMessage("Product not found.", "error");
         return false;
     }
-
+    // Stock check: prevent adding more than stockCount
+    if (typeof product.stockCount === "number") {
+        const inCart = cart.find(item => item.id === productId);
+        const currentQty = inCart ? inCart.quantity : 0;
+        if (currentQty >= product.stockCount) {
+            showScannerMessage(product.name + " is out of stock.", "error");
+            showDealToast(product, 0, "outofstock");
+            return false;
+        }
+    }
     const existing = cart.find(item => item.id === productId);
-
     if (existing) {
         existing.quantity = (Number(existing.quantity) || 0) + 1;
     } else {
@@ -123,18 +202,14 @@ function addToCart(productId) {
             quantity: 1
         });
     }
-
     if (!saveCart()) {
-        // Restore the previous cart if saving fails.
         if (existing) {
             existing.quantity -= 1;
         } else {
             cart.pop();
         }
-
         return false;
     }
-
     return true;
 }
 
@@ -163,22 +238,261 @@ function showScannerMessage(message, type) {
 
 
 /* =========================
-   TODAY'S DEALS BUTTONS
+   TODAY'S DEALS — ADD TO CART
+   Event delegation on the grid container so it works
+   after cards are re-rendered by filter/search.
 ========================= */
 
-document.querySelectorAll(".deal-card").forEach(card => {
-    const button = card.querySelector(".add-to-cart");
+function handleDealCardClick(event) {
+    const btn = event.target.closest(".add-to-cart");
+    if (!btn) return;
+    const card = btn.closest(".deal-card");
+    if (!card) return;
+    const productId = card.dataset.id;
+    const product = dealProducts[productId];
+    if (!product) return;
+    if (addToCart(productId)) {
+        const inCart = cart.find(item => item.id === productId);
+        const qty = inCart ? inCart.quantity : 1;
+        showDealToast(product, qty, "success");
+    }
+}
 
-    if (!button) return;
+function attachDealCardListeners() {
+    const grid = document.getElementById("deals-grid");
+    if (!grid) return;
+    grid.removeEventListener("click", handleDealCardClick);
+    grid.addEventListener("click", handleDealCardClick);
+}
 
-    button.addEventListener("click", function () {
-        const productId = card.dataset.id;
+/* =========================
+   PRODUCT SEARCH & CATEGORY FILTER
+========================= */
 
-        if (addToCart(productId)) {
-            alert(dealProducts[productId].name + " added to your cart!");
-        }
+let activeCategory = "all";
+let searchQuery    = "";
+
+function getProductImageSrc(product) {
+    const images = {
+        apple: "redApple.png",
+        milk:  "freshmilk.png",
+        bread: "bread.png"
+    };
+    return images[product.id] || "";
+}
+
+function getDiscountLabel(product) {
+    return product.discount || null;
+}
+
+function formatPrice(price) {
+    return "Rp " + price.toLocaleString("id-ID");
+}
+
+function getCategoryEmoji(category) {
+    const map = {
+        fruits: "🍎", vegetables: "🥦",
+        dairy: "🥛", bakery: "🍞", beverages: "🧃"
+    };
+    return map[category] || "🛒";
+}
+
+function safeText(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
+
+function buildDealCard(product) {
+    const card = document.createElement("div");
+    card.className = "deal-card";
+    card.dataset.id = product.id;
+    card.dataset.category = product.category || "all";
+
+    const imgSrc   = getProductImageSrc(product);
+    const discount = getDiscountLabel(product);
+
+    let html = "";
+
+    if (imgSrc) {
+        html += '<img src="' + imgSrc + '" alt="' + safeText(product.name) + '">';
+    } else {
+        html += '<div class="deal-card-placeholder" aria-hidden="true">'
+              + getCategoryEmoji(product.category) + '</div>';
+    }
+
+    html += '<h3>' + safeText(product.name) + '</h3>';
+    if (discount) {
+        html += '<p class="discount">' + discount + '</p>';
+    }
+    html += '<p class="price">' + formatPrice(product.price) + '</p>';
+
+    // Stock badge
+    if (typeof product.stockCount === "number") {
+        const cls = product.stockCount <= 5
+            ? "deal-card-stock deal-card-stock--low"
+            : "deal-card-stock";
+        const label = product.stockCount <= 5
+            ? "Only " + product.stockCount + " left!"
+            : "In stock: " + product.stockCount;
+        html += '<p class="' + cls + '">' + label + '</p>';
+    }
+
+    html += '<button type="button" class="add-to-cart">Add to Cart</button>';
+
+    card.innerHTML = html;
+    return card;
+}
+
+function renderDealsGrid() {
+    const grid = document.getElementById("deals-grid");
+    if (!grid) return;
+
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = Object.values(dealProducts).filter(function (p) {
+        const matchCat    = (activeCategory === "all") || (p.category === activeCategory);
+        const matchSearch = !q || p.name.toLowerCase().includes(q);
+        return matchCat && matchSearch;
     });
-});
+
+    grid.replaceChildren();
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "deals-empty";
+        empty.textContent =
+            "No products found. Try a different search or category.";
+        grid.appendChild(empty);
+    } else {
+        filtered.forEach(function (p) {
+            grid.appendChild(buildDealCard(p));
+        });
+    }
+
+    attachDealCardListeners();
+}
+
+/* =========================
+   DEAL TOAST NOTIFICATIONS
+   Global function — usable by deals cards and scanner.
+========================= */
+function showDealToast(product, qty, type) {
+    // Delegate to the IIFE toast system if available,
+    // otherwise fall back to a lightweight inline toast.
+    const container = (function () {
+        let el = document.getElementById("gg-toast-container");
+        if (!el) {
+            el = document.createElement("div");
+            el.id = "gg-toast-container";
+            document.body.appendChild(el);
+        }
+        return el;
+    }());
+
+    const icons = { success: "✅", error: "❌", outofstock: "⚠️" };
+    const imgMap = { apple: "redApple.png", milk: "freshmilk.png", bread: "bread.png" };
+    const imgSrc = imgMap[product.id] || "";
+
+    const toast = document.createElement("div");
+    toast.className = "gg-toast gg-toast--" + (type === "success" ? "success" :
+                       type === "outofstock" ? "warning" : "error");
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+
+    let html = "";
+    if (imgSrc) {
+        html += '<img class="gg-toast__img" src="' + imgSrc +
+                '" alt="" aria-hidden="true">';
+    }
+    html += '<div class="gg-toast__body">';
+    html += '<span class="gg-toast__icon" aria-hidden="true">' +
+            (icons[type] || "ℹ️") + "</span>";
+    html += '<div class="gg-toast__text">';
+    if (type === "success") {
+        html += '<strong class="gg-toast__title">Added to cart!</strong>';
+        html += '<p class="gg-toast__detail">' +
+                product.name + "  ·  Rp " +
+                product.price.toLocaleString("id-ID") +
+                "  ·  Qty: " + qty + "</p>";
+    } else if (type === "outofstock") {
+        html += '<strong class="gg-toast__title">Out of stock</strong>';
+        html += '<p class="gg-toast__detail">Sorry, ' +
+                product.name + " is currently out of stock.</p>";
+    } else {
+        html += '<strong class="gg-toast__title">Not found</strong>';
+        html += '<p class="gg-toast__detail">' + product.name + "</p>";
+    }
+    html += "</div></div>";
+    html += '<button class="gg-toast__close" aria-label="Dismiss">×</button>';
+
+    toast.innerHTML = html;
+    toast.querySelector(".gg-toast__close").addEventListener("click", function () {
+        dismissDealToast(toast);
+    });
+
+    container.appendChild(toast);
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+            toast.classList.add("gg-toast--visible");
+        });
+    });
+    setTimeout(function () { dismissDealToast(toast); }, 3200);
+}
+
+function dismissDealToast(toast) {
+    if (!toast || !toast.parentNode) return;
+    toast.classList.remove("gg-toast--visible");
+    toast.classList.add("gg-toast--hiding");
+    setTimeout(function () {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 350);
+}
+
+function initFilterAndSearch() {
+    // Category tab clicks
+    const tabsContainer = document.getElementById("category-tabs");
+    if (tabsContainer) {
+        tabsContainer.addEventListener("click", function (e) {
+            const btn = e.target.closest(".cat-tab");
+            if (!btn) return;
+            tabsContainer.querySelectorAll(".cat-tab").forEach(function (t) {
+                t.classList.remove("cat-tab--active");
+                t.setAttribute("aria-pressed", "false");
+            });
+            btn.classList.add("cat-tab--active");
+            btn.setAttribute("aria-pressed", "true");
+            activeCategory = btn.dataset.category;
+            renderDealsGrid();
+        });
+    }
+
+    // Search input
+    const searchInput = document.getElementById("deals-search");
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
+            searchQuery = searchInput.value;
+            renderDealsGrid();
+        });
+        const clearBtn = document.getElementById("deals-search-clear");
+        if (clearBtn) {
+            clearBtn.addEventListener("click", function () {
+                searchInput.value = "";
+                searchQuery = "";
+                searchInput.focus();
+                renderDealsGrid();
+            });
+        }
+    }
+
+    // Initial render
+    renderDealsGrid();
+}
+
+if (document.getElementById("deals-grid")) {
+    initFilterAndSearch();
+}
 
 
 /* =========================
@@ -382,32 +696,24 @@ updateCartBadge();
     /* ── Success toast ─────────────────────────────────────── */
     function toastProductAdded(product, quantity) {
         var qty = quantity || 1;
-        showToast({
-            type:   "success",
-            title:  "Added to cart!",
-            body:   product.name + "  ·  Rp " +
-                    product.price.toLocaleString("id-ID") +
-                    "  ·  Qty: " + qty,
-            imgSrc: PRODUCT_IMAGES[product.id] || ""
-        });
+        // Delegate to the global showDealToast so both the
+        // scanner and the deals cards share one toast system.
+        if (typeof showDealToast === "function") {
+            showDealToast(product, qty, "success");
+        }
     }
 
     function toastNotFound(barcode) {
-        showToast({
-            type:  "error",
-            title: "Product not found",
-            body:  "Barcode " + barcode + " is not in our catalog. " +
-                   "Please try again."
-        });
+        var fakeProduct = { id: "unknown", name: "Barcode " + barcode + " not in catalog", price: 0 };
+        if (typeof showDealToast === "function") {
+            showDealToast(fakeProduct, 0, "error");
+        }
     }
 
     function toastOutOfStock(product) {
-        showToast({
-            type:  "warning",
-            title: "Out of stock",
-            body:  "Sorry, " + product.name +
-                   " is currently out of stock."
-        });
+        if (typeof showDealToast === "function") {
+            showDealToast(product, 0, "outofstock");
+        }
     }
 
     /* ════════════════════════════════════════════════════════
