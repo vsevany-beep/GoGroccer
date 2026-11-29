@@ -611,7 +611,7 @@ updateCartBadge();
         };
 
         scanner.start(
-            { facingMode: { ideal: "environment" } },
+            { facingMode: "environment" },
             scanConfig,
             onScanSuccess,
             onScanError
@@ -675,28 +675,12 @@ updateCartBadge();
                     "error"
                 );
             } else {
-                // ── DIAGNOSTIC: surface exact error on-screen ──
-                // Shows the full raw value Html5Qrcode rejected with,
-                // readable on iPhone without a connected debugger.
-                var rawErr    = String(err);
-                var errType   = typeof err;
-                var errName   = (err && err.name)    ? String(err.name)    : "(none)";
-                var errMsg    = (err && err.message) ? String(err.message) : "(none)";
-                var hasMedia  = typeof navigator !== "undefined" &&
-                                navigator.mediaDevices ? "yes" : "no";
-                var hasGUM    = typeof navigator !== "undefined" &&
-                                navigator.mediaDevices &&
-                                navigator.mediaDevices.getUserMedia ? "yes" : "no";
-
-                console.error("[GoGrocer DIAG] err:", err);
-                console.error("[GoGrocer DIAG] typeof err:", errType);
-                console.error("[GoGrocer DIAG] err.name:", errName);
-                console.error("[GoGrocer DIAG] err.message:", errMsg);
-                console.error("[GoGrocer DIAG] navigator.mediaDevices:", hasMedia);
-                console.error("[GoGrocer DIAG] getUserMedia available:", hasGUM);
-
+                // Log the raw error for debugging without exposing
+                // internal strings to the user.
+                console.error("[GoGrocer scanner] start() unhandled error:", err);
                 setMessage(
-                    "Scanner error: " + rawErr,
+                    "Could not start camera. Please try again or " +
+                    "use manual barcode entry below.",
                     "error"
                 );
             }
