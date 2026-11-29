@@ -675,10 +675,28 @@ updateCartBadge();
                     "error"
                 );
             } else {
+                // ── DIAGNOSTIC: surface exact error on-screen ──
+                // Shows the full raw value Html5Qrcode rejected with,
+                // readable on iPhone without a connected debugger.
+                var rawErr    = String(err);
+                var errType   = typeof err;
+                var errName   = (err && err.name)    ? String(err.name)    : "(none)";
+                var errMsg    = (err && err.message) ? String(err.message) : "(none)";
+                var hasMedia  = typeof navigator !== "undefined" &&
+                                navigator.mediaDevices ? "yes" : "no";
+                var hasGUM    = typeof navigator !== "undefined" &&
+                                navigator.mediaDevices &&
+                                navigator.mediaDevices.getUserMedia ? "yes" : "no";
+
+                console.error("[GoGrocer DIAG] err:", err);
+                console.error("[GoGrocer DIAG] typeof err:", errType);
+                console.error("[GoGrocer DIAG] err.name:", errName);
+                console.error("[GoGrocer DIAG] err.message:", errMsg);
+                console.error("[GoGrocer DIAG] navigator.mediaDevices:", hasMedia);
+                console.error("[GoGrocer DIAG] getUserMedia available:", hasGUM);
+
                 setMessage(
-                    "Could not start camera (" +
-                    (err && err.name ? err.name : "unknown") + "). " +
-                    "Use manual entry below.",
+                    "Scanner error: " + rawErr,
                     "error"
                 );
             }
