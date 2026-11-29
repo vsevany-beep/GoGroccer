@@ -7,6 +7,8 @@
     <title>GoGrocer | Smart Supermarket Shopping</title>
 
     <link rel="stylesheet" href="uts.1.css">
+    <!-- Html5-Qrcode: camera barcode scanner library -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <script src="uts.1.js" defer></script>
 </head>
 <body>
@@ -183,9 +185,14 @@
 
         <div class="scanner-card">
 
-            <button type="button" id="start-scanner">
-                Start Camera Scanner
-            </button>
+            <div class="scanner-btn-row">
+                <button type="button" id="start-scanner">
+                    📷 Start Camera Scanner
+                </button>
+                <button type="button" id="stop-scanner" hidden>
+                    ⏹ Stop Scanner
+                </button>
+            </div>
 
             <div id="reader"></div>
 

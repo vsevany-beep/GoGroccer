@@ -1466,3 +1466,78 @@ a {
     }
 }
 }
+/* ========================================
+   CAMERA SCANNER — v2 additions
+======================================== */
+
+/* Row that holds Start + Stop buttons side by side */
+.scanner-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+/* Stop Scanner button — matches Start Scanner sizing from existing CSS */
+#stop-scanner {
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 2px solid #d62828;
+    border-radius: 8px;
+    background-color: #fff5f5;
+    color: #d62828;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#stop-scanner:hover {
+    background-color: #d62828;
+    color: #ffffff;
+}
+
+/* Active state: add a subtle blue ring around the reader */
+#reader.scanner-active {
+    border: 2px solid #110072;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 0 4px rgba(17, 0, 114, 0.08);
+}
+
+/* Flash feedback when a barcode is successfully scanned */
+#reader.scanner-flash {
+    box-shadow: 0 0 0 5px rgba(33, 136, 56, 0.55);
+    transition: box-shadow 0.1s ease;
+}
+
+/* Ensure the Html5-Qrcode video fills the reader container cleanly */
+#reader video {
+    width: 100% !important;
+    border-radius: 8px;
+}
+
+/* Html5-Qrcode injects its own scan region box — keep it visible */
+#reader canvas {
+    display: block;
+}
+
+/* scanner-message neutral/info colour (overrides only when no type set) */
+#scanner-message {
+    min-height: 24px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: color 0.2s ease;
+}
+
+@media (max-width: 600px) {
+    .scanner-btn-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #stop-scanner {
+        width: 100%;
+    }
+}
