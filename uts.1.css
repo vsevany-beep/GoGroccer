@@ -1541,3 +1541,152 @@ a {
         width: 100%;
     }
 }
+
+/* ========================================
+   TOAST NOTIFICATION SYSTEM  —  GoGrocer v2
+======================================== */
+
+/* Container — fixed overlay, never overlaps content */
+#gg-toast-container {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;   /* container itself is click-through */
+
+    /* Desktop: top-right */
+    top: 20px;
+    right: 20px;
+    max-width: 360px;
+    width: calc(100vw - 40px);
+}
+
+/* Individual toast */
+.gg-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 24px rgba(17, 0, 114, 0.14);
+    pointer-events: all;    /* toasts themselves are clickable */
+
+    /* Enter animation — start hidden + shifted */
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.gg-toast--visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.gg-toast--hiding {
+    opacity: 0;
+    transform: translateX(30px);
+}
+
+/* Type colour strip on the left edge */
+.gg-toast--success { border-left: 4px solid #218838; }
+.gg-toast--error   { border-left: 4px solid #d62828; }
+.gg-toast--warning { border-left: 4px solid #e08800; }
+
+/* Product image inside toast */
+.gg-toast__img {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: contain;
+    background-color: #f4f1e9;
+}
+
+/* Body: icon + text side by side */
+.gg-toast__body {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.gg-toast__icon {
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.gg-toast__text {
+    min-width: 0;
+}
+
+.gg-toast__title {
+    display: block;
+    color: #110072;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.gg-toast__detail {
+    margin: 3px 0 0;
+    color: #526358;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* Dismiss button */
+.gg-toast__close {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #aaa;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.gg-toast__close:hover {
+    background-color: #f0edf7;
+    color: #110072;
+}
+
+/* ── Mobile: bottom-centre ─────────────────────────────── */
+@media (max-width: 600px) {
+    #gg-toast-container {
+        top: auto;
+        right: 0;
+        bottom: 16px;
+        left: 0;
+        max-width: 100%;
+        width: 100%;
+        padding: 0 12px;
+        align-items: center;
+    }
+
+    .gg-toast {
+        width: 100%;
+        max-width: 460px;
+        transform: translateY(20px);
+    }
+
+    .gg-toast--visible {
+        transform: translateY(0);
+    }
+
+    .gg-toast--hiding {
+        transform: translateY(20px);
+    }
+}
