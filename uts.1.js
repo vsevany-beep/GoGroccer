@@ -22,7 +22,7 @@ if (menuToggle && navLinks) {
 const dealProducts = {
     apple: {
         id: "apple",
-        name: "Fresh Fuji Apples",
+        name: "Fuji Apples",
         price: 30000,
         stockCount: 10,
         barcode: "08419247912648",
@@ -38,28 +38,37 @@ const dealProducts = {
         category: "fruits",
         discount: "10% OFF"
     },
-    spinach: {
-        id: "spinach",
-        name: "Fresh Spinach",
-        price: 12000,
-        stockCount: 15,
+    orange: {
+        id: "orange",
+        name: "Orange",
+        price: 20000,
+        stockCount: 22,
+        barcode: "8991234567891",
+        category: "fruits"
+    },
+    strawberry: {
+        id: "strawberry",
+        name: "Strawberries",
+        price: 28000,
+        stockCount: 14,
+        barcode: "8993344556688",
+        category: "fruits",
+        discount: "15% OFF"
+    },
+    broccoli: {
+        id: "broccoli",
+        name: "Broccoli",
+        price: 15000,
+        stockCount: 18,
         barcode: "8991234567890",
         category: "vegetables"
     },
     carrot: {
         id: "carrot",
-        name: "Organic Carrots",
+        name: "Carrots",
         price: 14000,
         stockCount: 20,
         barcode: "8997777123456",
-        category: "vegetables"
-    },
-    tomato: {
-        id: "tomato",
-        name: "Fresh Tomatoes",
-        price: 10000,
-        stockCount: 30,
-        barcode: "8993344556677",
         category: "vegetables"
     },
     milk: {
@@ -71,9 +80,17 @@ const dealProducts = {
         category: "dairy",
         discount: "15% OFF"
     },
+    cheese: {
+        id: "cheese",
+        name: "Cheese",
+        price: 35000,
+        stockCount: 12,
+        barcode: "8991122334466",
+        category: "dairy"
+    },
     yogurt: {
         id: "yogurt",
-        name: "Plain Yogurt",
+        name: "Yogurt",
         price: 22000,
         stockCount: 8,
         barcode: "8991122334455",
@@ -90,18 +107,10 @@ const dealProducts = {
     },
     croissant: {
         id: "croissant",
-        name: "Butter Croissant",
+        name: "Croissant",
         price: 20000,
         stockCount: 12,
         barcode: "8998877665544",
-        category: "bakery"
-    },
-    donut: {
-        id: "donut",
-        name: "Glazed Donut",
-        price: 12000,
-        stockCount: 15,
-        barcode: "8996655443322",
         category: "bakery"
     },
     orangejuice: {
@@ -110,14 +119,6 @@ const dealProducts = {
         price: 25000,
         stockCount: 10,
         barcode: "8995544332211",
-        category: "beverages"
-    },
-    mineralwater: {
-        id: "mineralwater",
-        name: "Mineral Water",
-        price: 5000,
-        stockCount: 50,
-        barcode: "8991100220033",
         category: "beverages"
     }
 };
@@ -272,13 +273,25 @@ function attachDealCardListeners() {
 let activeCategory = "all";
 let searchQuery    = "";
 
+/* Real product photographs — Unsplash (free to use under Unsplash Licence)
+   Sources: unsplash.com */
+var PRODUCT_PHOTO_URLS = {
+    apple:       "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=600&auto=format&fit=crop&q=80",
+    banana:      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80",
+    orange:      "https://images.unsplash.com/photo-1547514701-42782101795e?w=600&auto=format&fit=crop&q=80",
+    strawberry:  "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&auto=format&fit=crop&q=80",
+    broccoli:    "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600&auto=format&fit=crop&q=80",
+    carrot:      "https://images.unsplash.com/photo-1633380110125-f6e685676160?w=600&auto=format&fit=crop&q=80",
+    milk:        "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80",
+    cheese:      "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=600&auto=format&fit=crop&q=80",
+    yogurt:      "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=80",
+    bread:       "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
+    croissant:   "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80",
+    orangejuice: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&auto=format&fit=crop&q=80"
+};
+
 function getProductImageSrc(product) {
-    const images = {
-        apple: "redApple.png",
-        milk:  "freshmilk.png",
-        bread: "bread.png"
-    };
-    return images[product.id] || "";
+    return PRODUCT_PHOTO_URLS[product.id] || "";
 }
 
 function getDiscountLabel(product) {
@@ -316,7 +329,10 @@ function buildDealCard(product) {
     let html = "";
 
     if (imgSrc) {
-        html += '<img src="' + imgSrc + '" alt="' + safeText(product.name) + '">';
+        html += '<img src="' + imgSrc + '" alt="' + safeText(product.name) + '"'
+              + ' loading="lazy" crossorigin="anonymous"'
+              + ' onerror="this.onerror=null;this.style.display=\'none\';"'
+              + '>';
     } else {
         html += '<div class="deal-card-placeholder" aria-hidden="true">'
               + getCategoryEmoji(product.category) + '</div>';
@@ -392,8 +408,7 @@ function showDealToast(product, qty, type) {
     }());
 
     const icons = { success: "✅", error: "❌", outofstock: "⚠️" };
-    const imgMap = { apple: "redApple.png", milk: "freshmilk.png", bread: "bread.png" };
-    const imgSrc = imgMap[product.id] || "";
+    const imgSrc = PRODUCT_PHOTO_URLS[product.id] || "";
 
     const toast = document.createElement("div");
     toast.className = "gg-toast gg-toast--" + (type === "success" ? "success" :
@@ -578,12 +593,7 @@ updateCartBadge();
     var DEBOUNCE_MS     = 3000;
 
     /* ── Product image map (for toast display) ─────────────── */
-    var PRODUCT_IMAGES = {
-        apple:  "redApple.png",
-        milk:   "freshmilk.png",
-        bread:  "bread.png",
-        banana: ""   // no image file for banana yet
-    };
+    var PRODUCT_IMAGES = PRODUCT_PHOTO_URLS;
 
     /* ════════════════════════════════════════════════════════
        TOAST NOTIFICATION SYSTEM
