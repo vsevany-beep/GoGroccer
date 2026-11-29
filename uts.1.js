@@ -593,15 +593,19 @@ updateCartBadge();
         // scan config (fps, qrbox) is second arg.
         // No videoConstraints here.
         // ─────────────────────────────────────────────────
+        // ── iOS Safari compatibility notes ───────────────────────
+        // 1. qrbox must be a plain static object, NOT a function.
+        //    A function receives w=0,h=0 on iOS before the video
+        //    stream is attached, producing a zero/negative scan
+        //    region that crashes start() (issues #820, #298).
+        // 2. aspectRatio is omitted entirely.
+        //    iOS 17+ Safari treats it as a hard getUserMedia
+        //    constraint and throws OverconstrainedError or produces
+        //    a black screen (issues #846, #890). Desktop/Android
+        //    are unaffected by its absence.
         var scanConfig = {
             fps: 15,
-            qrbox: function (w, h) {
-                // Responsive scan region: 75% of shorter edge,
-                // but wide rectangle for linear barcodes.
-                var side = Math.floor(Math.min(w, h) * 0.75);
-                return { width: Math.min(side * 2, w - 20), height: side };
-            },
-            aspectRatio: 1.5,
+            qrbox: { width: 250, height: 150 },
             rememberLastUsedCamera: true,
             showTorchButtonIfSupported: true
         };
@@ -655,9 +659,26 @@ updateCartBadge();
                     "Open this page over https:// or localhost.",
                     "error"
                 );
+            } else if (msg.includes("overconstrained") ||
+                       (err && err.name === "OverconstrainedError")) {
+                // iOS Safari: aspectRatio or other constraint rejected
+                setMessage(
+                    "Camera configuration not supported on this device. " +
+                    "Please use manual barcode entry below.",
+                    "error"
+                );
+            } else if (msg.includes("abort") ||
+                       (err && err.name === "AbortError")) {
+                // iOS Safari: stream was interrupted mid-start
+                setMessage(
+                    "Camera was interrupted. Please tap Start again.",
+                    "error"
+                );
             } else {
                 setMessage(
-                    "Could not start camera. Use manual entry below.",
+                    "Could not start camera (" +
+                    (err && err.name ? err.name : "unknown") + "). " +
+                    "Use manual entry below.",
                     "error"
                 );
             }
