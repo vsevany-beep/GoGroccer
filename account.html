@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | GoGrocer</title>
+    <link rel="stylesheet" href="uts.1.css">
+    <style>
+        /* ── Account page specific styles ── */
+        .account-section {
+            min-height: 70vh;
+            padding: 50px 30px;
+            background-color: #f4f1e9;
+        }
+
+        .account-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .account-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 28px;
+            border-radius: 18px;
+            background-color: #110072;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .account-avatar {
+            flex-shrink: 0;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid #f4cf00;
+            object-fit: cover;
+        }
+
+        .account-avatar-initials {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid #f4cf00;
+            background-color: #29209a;
+            color: #f4cf00;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .account-info h1 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .account-info p {
+            color: #c5c0e8;
+            font-size: 14px;
+        }
+
+        .account-logout-btn {
+            margin-left: auto;
+            padding: 10px 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .account-logout-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .account-card {
+            padding: 28px;
+            border-radius: 18px;
+            background-color: white;
+            box-shadow: 0 4px 16px rgba(17,0,114,0.06);
+            margin-bottom: 24px;
+        }
+
+        .account-card h2 {
+            margin-bottom: 20px;
+            color: #110072;
+            font-size: 20px;
+            font-weight: 750;
+        }
+
+        /* Orders list */
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .order-item {
+            padding: 18px;
+            border: 1px solid #ebe7f5;
+            border-radius: 12px;
+            background-color: #faf9ff;
+        }
+
+        .order-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .order-item-id {
+            font-size: 13px;
+            font-weight: 700;
+            color: #110072;
+        }
+
+        .order-item-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .order-item-total {
+            font-size: 15px;
+            font-weight: 800;
+            color: #110072;
+        }
+
+        .order-item-method {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 50px;
+            background-color: #e9e5ff;
+            color: #110072;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .order-item-products {
+            font-size: 13px;
+            color: #526358;
+            line-height: 1.6;
+        }
+
+        .order-paid-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 50px;
+            background-color: #d4edda;
+            color: #155724;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .orders-loading,
+        .orders-empty {
+            padding: 30px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .orders-error {
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #fff5f5;
+            color: #a32626;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .account-section { padding: 30px 16px; }
+            .account-header { flex-wrap: wrap; gap: 14px; }
+            .account-logout-btn { margin-left: 0; }
+            .account-card { padding: 20px; }
+            .order-item-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">GoGrocer<span>.</span></a>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="index.html#scanner">Shop</a>
+            <a href="cart.html">My Cart <span id="cartBadge">0</span></a>
+            <a href="account.html">My Account</a>
+        </div>
+
+        <div id="nav-user-area" class="nav-user-area">
+            <a href="cart.html" class="checkout-button">My Cart</a>
+        </div>
+    </nav>
+
+
+    <main class="account-section">
+        <div class="account-container">
+
+            <!-- Profile card — populated by JS -->
+            <div class="account-header" id="account-header">
+                <div class="account-avatar-initials" id="account-avatar">?</div>
+                <div class="account-info">
+                    <h1 id="account-name">Loading…</h1>
+                    <p id="account-email"></p>
+                </div>
+                <button id="account-logout-btn" class="account-logout-btn">Log out</button>
+            </div>
+
+            <!-- Order history -->
+            <div class="account-card">
+                <h2>Order History</h2>
+                <div id="orders-container">
+                    <p class="orders-loading">Loading your orders…</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+
+    <footer class="site-footer">
+        <p>© 2026 GoGrocer. Smart shopping made simple.</p>
+        <p>Contact us: support@gogrocer.com</p>
+    </footer>
+
+    <script type="module">
+        import { requireAuth, mountNavUser, signOutUser, getUserOrders } from "./auth.js";
+
+        /* ── Auth guard ── */
+        requireAuth(async function (user) {
+            mountNavUser(user);
+
+            /* Profile */
+            document.getElementById("account-name").textContent =
+                user.displayName || "My Account";
+            document.getElementById("account-email").textContent =
+                user.email || "";
+
+            const avatarEl = document.getElementById("account-avatar");
+            if (user.photoURL) {
+                avatarEl.outerHTML =
+                    '<img class="account-avatar" id="account-avatar" src="' +
+                    user.photoURL + '" alt="' + (user.displayName || "Profile") +
+                    '" referrerpolicy="no-referrer">';
+            } else {
+                avatarEl.textContent = (user.displayName || "?").charAt(0).toUpperCase();
+            }
+
+            /* Logout button */
+            document.getElementById("account-logout-btn")
+                .addEventListener("click", async function () {
+                    await signOutUser();
+                    window.location.replace("login.html");
+                });
+
+            /* ── Load order history ── */
+            const container = document.getElementById("orders-container");
+
+            try {
+                const orders = await getUserOrders(user.uid);
+
+                if (orders.length === 0) {
+                    container.innerHTML =
+                        '<p class="orders-empty">No orders yet. ' +
+                        '<a href="index.html#deals" style="color:#110072;font-weight:600;">Start shopping!</a></p>';
+                    return;
+                }
+
+                const list = document.createElement("div");
+                list.className = "order-list";
+
+                orders.forEach(function (order) {
+                    const date = order.createdAt
+                        ? new Date(order.createdAt).toLocaleDateString("en-GB", {
+                              day: "2-digit", month: "short", year: "numeric"
+                          }) + " " + new Date(order.createdAt).toLocaleTimeString("en-GB", {
+                              hour: "2-digit", minute: "2-digit"
+                          })
+                        : "—";
+
+                    const total = "Rp " + Number(order.total || 0).toLocaleString("id-ID");
+
+                    const products = (order.items || [])
+                        .map(function (i) { return i.name + " × " + i.quantity; })
+                        .join(", ");
+
+                    const item = document.createElement("div");
+                    item.className = "order-item";
+                    item.innerHTML =
+                        '<div class="order-item-header">' +
+                            '<span class="order-item-id">' + escapeHtml(order.orderId || "—") + '</span>' +
+                            '<span class="order-paid-badge">✓ PAID (DEMO)</span>' +
+                            '<span class="order-item-total">' + total + '</span>' +
+                        '</div>' +
+                        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">' +
+                            '<span class="order-item-date">' + date + '</span>' +
+                            '<span class="order-item-method">' + escapeHtml(order.paymentMethod || "—") + '</span>' +
+                        '</div>' +
+                        '<p class="order-item-products">' + escapeHtml(products) + '</p>';
+
+                    list.appendChild(item);
+                });
+
+                container.replaceChildren(list);
+
+            } catch (err) {
+                console.error("[GoGrocer] Failed to load orders:", err);
+                container.innerHTML =
+                    '<p class="orders-error">Could not load order history. ' +
+                    'Please check your connection and refresh.</p>';
+            }
+        });
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        /* Hamburger menu */
+        const mt = document.getElementById("menu-toggle");
+        const nl = document.getElementById("nav-links");
+        if (mt && nl) {
+            mt.addEventListener("click", function () {
+                nl.classList.toggle("active");
+                mt.setAttribute("aria-expanded",
+                    String(nl.classList.contains("active")));
+            });
+        }
+
+        /* Cart badge */
+        (function () {
+            const CART_KEY = "gogrocerCart";
+            try {
+                const saved = JSON.parse(localStorage.getItem(CART_KEY));
+                const qty = Array.isArray(saved)
+                    ? saved.reduce(function (s, i) { return s + (i.quantity || 0); }, 0)
+                    : 0;
+                const badge = document.getElementById("cartBadge");
+                if (badge) badge.textContent = qty;
+            } catch (e) { /* silent */ }
+        }());
+    </script>
+
+</body>
+</html>

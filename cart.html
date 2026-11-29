@@ -3,55 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>My Cart | GoGrocer</title>
 
     <link rel="stylesheet" href="uts.1.css">
 
     <!-- QR Code Library -->
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
-        defer>
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
+    <!-- jsPDF for receipt PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Receipt module (non-module, sets window.GGReceipt) -->
+    <script src="receipt.js" defer></script>
+
+    <!-- Cart logic -->
     <script src="cart.js" defer></script>
 </head>
-
 <body>
 
     <!-- NAVIGATION -->
     <nav class="navbar">
-        <a href="index.html" class="logo">
-            GoGrocer<span>.</span>
-        </a>
+        <a href="index.html" class="logo">GoGrocer<span>.</span></a>
 
-        <div class="nav-links">
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="nav-links">
             <a href="index.html">Home</a>
             <a href="index.html#how-it-works">How It Works</a>
             <a href="index.html#scanner">Shop</a>
-            <a href="cart.html">
-                My Cart <span id="cartBadge">0</span>
-            </a>
+            <a href="cart.html">My Cart <span id="cartBadge">0</span></a>
+            <a href="account.html">My Account</a>
         </div>
 
-        <a href="index.html#scanner" class="checkout-button">
-            Continue Shopping
-        </a>
+        <!-- User area: populated by auth.js when logged in -->
+        <div id="nav-user-area" class="nav-user-area">
+            <a href="index.html#scanner" class="checkout-button">Continue Shopping</a>
+        </div>
     </nav>
 
 
     <!-- CART PAGE -->
     <main class="cart-section">
 
-        <!-- CART AND PAYMENT -->
+        <!-- ── CART + PAYMENT VIEW ── -->
         <div id="cart-view" class="cart-container">
 
             <header class="cart-heading">
                 <h1>My Shopping Cart</h1>
-                <p>
-                    Review your groceries and pay before leaving
-                    the supermarket.
-                </p>
+                <p>Review your groceries and pay before leaving the supermarket.</p>
             </header>
 
             <div class="cart-layout">
@@ -59,45 +59,30 @@
                 <!-- CART ITEMS -->
                 <section class="cart-panel">
                     <h2>Your Items</h2>
-
                     <div id="cart-items" class="cart-items"></div>
-
                     <div class="cart-total">
                         <span>Total Payment</span>
                         <strong id="cart-total">Rp 0</strong>
                     </div>
                 </section>
 
-
                 <!-- PAYMENT -->
                 <section class="payment-panel">
                     <h2>Payment Method</h2>
 
                     <form id="payment-form">
-
                         <div class="payment-options">
 
                             <label class="payment-option">
-                                <input
-                                    type="radio"
-                                    name="paymentMethod"
-                                    value="QRIS"
-                                    checked
-                                >
+                                <input type="radio" name="paymentMethod" value="QRIS" checked>
                                 <span>
                                     <strong>QRIS</strong>
-                                    <small>
-                                        Simulated QRIS payment for this demo
-                                    </small>
+                                    <small>Simulated QRIS payment for this demo</small>
                                 </span>
                             </label>
 
                             <label class="payment-option">
-                                <input
-                                    type="radio"
-                                    name="paymentMethod"
-                                    value="E-Wallet"
-                                >
+                                <input type="radio" name="paymentMethod" value="E-Wallet">
                                 <span>
                                     <strong>E-Wallet</strong>
                                     <small>Demo payment option</small>
@@ -105,11 +90,7 @@
                             </label>
 
                             <label class="payment-option">
-                                <input
-                                    type="radio"
-                                    name="paymentMethod"
-                                    value="Debit Card"
-                                >
+                                <input type="radio" name="paymentMethod" value="Debit Card">
                                 <span>
                                     <strong>Debit Card</strong>
                                     <small>Demo payment option</small>
@@ -123,21 +104,12 @@
                             No real payment will be processed.
                         </p>
 
-                        <button
-                            type="submit"
-                            id="pay-button"
-                            class="pay-button"
-                            disabled
-                        >
+                        <button type="submit" id="pay-button" class="pay-button" disabled>
                             Confirm &amp; Pay
                         </button>
-
                     </form>
 
-                    <a
-                        href="index.html#scanner"
-                        class="continue-shopping"
-                    >
+                    <a href="index.html#scanner" class="continue-shopping">
                         Continue Shopping
                     </a>
                 </section>
@@ -146,11 +118,10 @@
         </div>
 
 
-        <!-- EXIT QR: HIDDEN UNTIL PAYMENT -->
+        <!-- ── EXIT QR (shown after payment) ── -->
         <section id="exit-view" class="exit-card" hidden>
 
             <div class="success-icon">✓</div>
-
             <h2>Demo Payment Successful!</h2>
 
             <p class="exit-instructions">
@@ -160,33 +131,20 @@
             <div id="exit-qr" class="exit-qr"></div>
 
             <div class="exit-details">
-                <p>
-                    <strong>Order ID:</strong>
-                    <span id="order-id"></span>
-                </p>
-
-                <p>
-                    <strong>Payment Method:</strong>
-                    <span id="payment-method"></span>
-                </p>
-
-                <p>
-                    <strong>Total:</strong>
-                    <span id="order-total"></span>
-                </p>
-
-                <p>
-                    <strong>Status:</strong>
-                    <span>Demo payment successful</span>
-                </p>
+                <p><strong>Order ID:</strong>     <span id="order-id"></span></p>
+                <p><strong>Payment Method:</strong><span id="payment-method"></span></p>
+                <p><strong>Total:</strong>         <span id="order-total"></span></p>
+                <p><strong>Status:</strong>        <span>Demo payment successful</span></p>
             </div>
 
             <p class="exit-instructions">
-                Demo only: this QR code does not authorize
-                or open a real gate.
+                Demo only: this QR code does not authorize or open a real gate.
             </p>
 
-            <a href="index.html" class="new-shopping-btn">
+            <!-- Receipt section (injected by receipt.js) -->
+            <div id="receipt-view" class="receipt-wrap"></div>
+
+            <a href="index.html" class="new-shopping-btn" style="margin-top:16px;">
                 Back to Home
             </a>
 
@@ -200,6 +158,30 @@
         <p>© 2026 GoGrocer. Smart shopping made simple.</p>
         <p>Contact us: support@gogrocer.com</p>
     </footer>
+
+    <!-- Auth guard + user display (non-blocking: works without Firebase too) -->
+    <script type="module">
+        import { onAuthChange, requireAuth, mountNavUser } from "./auth.js";
+
+        requireAuth(function (user) {
+            mountNavUser(user);
+            /* Store user info on window so cart.js can attach it to the order */
+            window.GGUser = user;
+        });
+    </script>
+
+    <!-- Hamburger menu -->
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks   = document.getElementById("nav-links");
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener("click", function () {
+                navLinks.classList.toggle("active");
+                menuToggle.setAttribute("aria-expanded",
+                    String(navLinks.classList.contains("active")));
+            });
+        }
+    </script>
 
 </body>
 </html>

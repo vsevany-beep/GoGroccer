@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | GoGrocer</title>
+    <link rel="stylesheet" href="uts.1.css">
+    <style>
+        /* ── Login page specific styles ── */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #110072 0%, #1e0ba8 60%, #2d1bb5 100%);
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 48px 40px;
+            border-radius: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .login-logo {
+            display: inline-block;
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: 900;
+            color: #110072;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .login-logo span {
+            color: #f4cf00;
+        }
+
+        .login-tagline {
+            margin-bottom: 32px;
+            color: #526358;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .login-heading {
+            margin-bottom: 8px;
+            color: #110072;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .login-subheading {
+            margin-bottom: 36px;
+            color: #657268;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e0dced;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #110072;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease,
+                        transform 0.15s ease;
+        }
+
+        .google-btn:hover {
+            background-color: #f8f6ff;
+            border-color: #110072;
+            box-shadow: 0 4px 16px rgba(17, 0, 114, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .google-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .google-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .google-btn svg {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+        }
+
+        .login-divider {
+            margin: 28px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #bbb;
+            font-size: 12px;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #ece8f5;
+        }
+
+        .login-features {
+            display: grid;
+            gap: 10px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #ece8f5;
+            text-align: left;
+        }
+
+        .login-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #526358;
+            font-size: 13px;
+        }
+
+        .login-feature-icon {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: #f4f1e9;
+            font-size: 14px;
+        }
+
+        .login-error {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background-color: #fff5f5;
+            border: 1px solid #f4dada;
+            color: #a32626;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .login-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d9d4eb;
+            border-top-color: #110072;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-footer-note {
+            margin-top: 24px;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 36px 24px;
+            }
+            .login-heading {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="login-page">
+    <div class="login-card">
+
+        <!-- Logo -->
+        <a href="#" class="login-logo">GoGrocer<span>.</span></a>
+        <p class="login-tagline">Smart Supermarket Shopping</p>
+
+        <!-- Heading -->
+        <h1 class="login-heading">Welcome to GoGrocer</h1>
+        <p class="login-subheading">Your groceries, just a scan away.</p>
+
+        <!-- Google Sign-In Button -->
+        <button id="google-sign-in-btn" class="google-btn" type="button">
+            <!-- Google "G" logo SVG — official brand colors -->
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                <path fill="none" d="M0 0h48v48H0z"/>
+            </svg>
+            <span id="google-btn-text">Continue with Google</span>
+            <span class="login-spinner" id="login-spinner"></span>
+        </button>
+
+        <!-- Error message area -->
+        <div class="login-error" id="login-error" role="alert"></div>
+
+        <div class="login-divider">Why GoGrocer?</div>
+
+        <!-- Feature highlights -->
+        <div class="login-features">
+            <div class="login-feature">
+                <span class="login-feature-icon">▦</span>
+                Scan barcodes to add products to your cart instantly
+            </div>
+            <div class="login-feature">
+                <span class="login-feature-icon">🧺</span>
+                Review your cart and pay before leaving the supermarket
+            </div>
+            <div class="login-feature">
+                <span class="login-feature-icon">📄</span>
+                Get a downloadable receipt for every purchase
+            </div>
+            <div class="login-feature">
+                <span class="login-feature-icon">📦</span>
+                View your full order history anytime
+            </div>
+        </div>
+
+        <p class="login-footer-note">
+            By continuing, you agree to GoGrocer's Terms of Service.<br>
+            This is a student demo project.
+        </p>
+
+    </div>
+</div>
+
+<script type="module">
+    import { signInWithGoogle, onAuthChange } from "./auth.js";
+
+    /* ── Redirect if already logged in ── */
+    onAuthChange(function (user) {
+        if (user) {
+            window.location.replace("index.html");
+        }
+    });
+
+    /* ── Sign-in button ── */
+    const btn     = document.getElementById("google-sign-in-btn");
+    const btnText = document.getElementById("google-btn-text");
+    const spinner = document.getElementById("login-spinner");
+    const errBox  = document.getElementById("login-error");
+
+    btn.addEventListener("click", async function () {
+        btn.disabled    = true;
+        btnText.textContent = "Signing in…";
+        spinner.style.display = "block";
+        errBox.style.display  = "none";
+
+        try {
+            await signInWithGoogle();
+            /* onAuthChange will trigger and redirect to index.html */
+        } catch (err) {
+            btn.disabled    = false;
+            btnText.textContent = "Continue with Google";
+            spinner.style.display = "none";
+
+            let message = "Sign-in failed. Please try again.";
+            if (err.code === "auth/popup-closed-by-user" ||
+                err.code === "auth/cancelled-popup-request") {
+                message = "Sign-in was cancelled. Please try again.";
+            } else if (err.code === "auth/network-request-failed") {
+                message = "Network error. Check your connection and try again.";
+            } else if (err.code === "auth/popup-blocked") {
+                message = "Pop-up was blocked. Please allow pop-ups for this site and try again.";
+            } else if (err.code === "auth/configuration-not-found" ||
+                       err.message?.includes("REPLACE_WITH_YOUR")) {
+                message = "⚠️ Firebase is not configured yet. See README.md for setup instructions.";
+            }
+
+            errBox.textContent   = message;
+            errBox.style.display = "block";
+            console.error("[GoGrocer Auth]", err);
+        }
+    });
+</script>
+</body>
+</html>

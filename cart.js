@@ -2,7 +2,7 @@
    CART AND PAYMENT
 ========================= */
 
-const CART_KEY = "gogrocerCart";
+const CART_KEY  = "gogrocerCart";
 const ORDER_KEY = "gogrocerDemoOrder";
 
 let cart = [];
@@ -238,19 +238,34 @@ function showExitQR(order) {
     if (typeof QRCode === "undefined") {
         qrContainer.textContent =
             "QR library unavailable. Check your internet connection.";
-        return;
+    } else {
+        new QRCode(qrContainer, {
+            text: JSON.stringify({
+                type:    "GOGROCER_DEMO_EXIT",
+                orderId: order.orderId,
+                token:   order.exitToken
+            }),
+            width:        220,
+            height:       220,
+            correctLevel: QRCode.CorrectLevel.M
+        });
     }
 
-    new QRCode(qrContainer, {
-        text: JSON.stringify({
-            type: "GOGROCER_DEMO_EXIT",
-            orderId: order.orderId,
-            token: order.exitToken
-        }),
-        width: 220,
-        height: 220,
-        correctLevel: QRCode.CorrectLevel.M
-    });
+    /* ── Build payment receipt ── */
+    if (window.GGReceipt && typeof window.GGReceipt.buildReceiptHTML === "function") {
+        const user = window.GGUser || null;
+        window.GGReceipt.buildReceiptHTML(order, user);
+    }
+
+    /* ── Save order to Firestore (if auth.js is loaded and user signed in) ── */
+    if (window.GGUser && window.GGUser.uid) {
+        import("./auth.js").then(function (mod) {
+            mod.saveOrderToFirestore(order, window.GGUser.uid)
+               .catch(function (err) {
+                   console.warn("[GoGrocer] Could not save order to Firestore:", err);
+               });
+        }).catch(function () { /* auth.js not configured — silent */ });
+    }
 }
 
 
