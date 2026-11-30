@@ -107,7 +107,7 @@ export default async function handler(req, res) {
   contents.push({ role: "user", parts: [{ text: message }] });
 
   // ── Call Gemini ───────────────────────────────────────────────────
-  const model = (process.env.GEMINI_MODEL || "gemini-2.0-flash").trim();
+  const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
 
   let reply = "";
   try {
