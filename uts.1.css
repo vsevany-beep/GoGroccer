@@ -528,7 +528,7 @@ a {
     aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 10px;
-    background-color: #f8f8f8;
+    background-color: #ffffff;
     margin-bottom: 14px;
     flex-shrink: 0;
 }
@@ -557,7 +557,7 @@ a {
     object-fit: contain;
     padding: 10px;
     z-index: 1;
-    background-color: #f8f8f8;
+    background-color: #ffffff;
 }
 
 /* ── Card content area ── */
@@ -579,8 +579,8 @@ a {
 
 /* discount badge reserve space even when absent */
 .deal-card-discount-wrap {
-    min-height: 28px;
-    margin-bottom: 4px;
+    min-height: 22px;
+    margin-bottom: 2px;
 }
 
 .discount {
@@ -594,7 +594,7 @@ a {
 }
 
 .price {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     color: #526358;
     font-size: 14px;
     font-weight: bold;
@@ -603,7 +603,7 @@ a {
 /* Stock badge */
 .deal-card-stock {
     display: inline-block;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     padding: 3px 8px;
     border-radius: 4px;
     background-color: #f4f1e9;
@@ -2399,4 +2399,37 @@ a {
 /* Receipt logo dot colour */
 .receipt-logo-dot {
     color: #f4cf00;
+}
+
+/* ========================================
+   DEAL CARD — EAN-13 BARCODE STRIP
+   Sits below the Add to Cart button.
+   JsBarcode renders the SVG at runtime.
+======================================== */
+
+.deal-card-barcode-wrap {
+    margin-top: 10px;
+    padding: 8px 6px 4px;
+    border-top: 1px solid #eeeaf8;
+    text-align: center;
+    /* Allow the card to grow if the barcode needs space */
+    flex-shrink: 0;
+}
+
+.deal-card-barcode-svg {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* On very narrow mobile screens keep the barcode legible */
+@media (max-width: 360px) {
+    .deal-card-barcode-wrap {
+        padding: 6px 4px 2px;
+    }
+    .deal-card-barcode-svg {
+        max-width: 140px;
+    }
 }

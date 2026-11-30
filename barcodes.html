@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoGrocer — Product Barcodes</title>
+    <!-- JsBarcode — renders real EAN-13 SVG barcodes in the browser -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f1e9;
+            padding: 32px 24px;
+        }
+        h1 {
+            color: #110072;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: #526358;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e0d9f5;
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+        }
+        .card h3 {
+            color: #110072;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .card svg {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+        }
+        .card .barcode-num {
+            margin-top: 4px;
+            color: #526358;
+            font-size: 12px;
+            font-family: monospace;
+        }
+        .print-btn {
+            margin-bottom: 24px;
+            padding: 11px 22px;
+            border: none;
+            border-radius: 8px;
+            background: #110072;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .print-btn:hover { background: #29209a; }
+        @media print {
+            body { background: #fff; padding: 10mm; }
+            .print-btn, .subtitle, h1 { display: none; }
+            .grid { grid-template-columns: repeat(3, 1fr); gap: 8mm; }
+            .card { border: 1px solid #ccc; border-radius: 4px; padding: 6mm; }
+        }
+    </style>
+</head>
+<body>
+    <h1>GoGrocer — Product Barcodes</h1>
+    <p class="subtitle">
+        These are real EAN-13 barcodes. Print or display on screen to test with the camera scanner.
+        Each barcode encodes the exact 13-digit value shown below it.
+    </p>
+    <button class="print-btn" onclick="window.print()">🖨 Print All Barcodes</button>
+    <div class="grid" id="barcode-grid"></div>
+
+    <script>
+        var products = [
+            { id: "apple",       name: "Fuji Apples",      barcode: "2000000000015" },
+            { id: "banana",      name: "Banana",            barcode: "2000000000022" },
+            { id: "orange",      name: "Orange",            barcode: "2000000000039" },
+            { id: "strawberry",  name: "Strawberries",      barcode: "2000000000046" },
+            { id: "broccoli",    name: "Broccoli",          barcode: "2000000000053" },
+            { id: "carrot",      name: "Carrots",           barcode: "2000000000060" },
+            { id: "milk",        name: "Fresh Milk",        barcode: "2000000000077" },
+            { id: "cheese",      name: "Cheese",            barcode: "2000000000084" },
+            { id: "yogurt",      name: "Yogurt",            barcode: "2000000000091" },
+            { id: "bread",       name: "Whole Grain Bread", barcode: "2000000000107" },
+            { id: "croissant",   name: "Croissant",         barcode: "2000000000114" },
+            { id: "orangejuice", name: "Orange Juice",      barcode: "2000000000121" },
+        ];
+
+        var grid = document.getElementById("barcode-grid");
+
+        products.forEach(function(p) {
+            var card = document.createElement("div");
+            card.className = "card";
+
+            var title = document.createElement("h3");
+            title.textContent = p.name;
+            card.appendChild(title);
+
+            var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("id", "bc-" + p.id);
+            card.appendChild(svg);
+
+            var num = document.createElement("p");
+            num.className = "barcode-num";
+            num.textContent = p.barcode;
+            card.appendChild(num);
+
+            grid.appendChild(card);
+
+            // Render EAN-13 barcode into the SVG element
+            JsBarcode("#bc-" + p.id, p.barcode, {
+                format:      "EAN13",
+                lineColor:   "#000000",
+                width:       2,
+                height:      70,
+                displayValue: true,
+                fontSize:    13,
+                margin:      8,
+                background:  "#ffffff"
+            });
+        });
+    </script>
+</body>
+</html>

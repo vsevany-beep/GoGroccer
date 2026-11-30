@@ -25,7 +25,7 @@ const dealProducts = {
         name: "Fuji Apples",
         price: 30000,
         stockCount: 10,
-        barcode: "08419247912648",
+        barcode: "2000000000015",
         category: "fruits",
         discount: "25% OFF"
     },
@@ -34,7 +34,7 @@ const dealProducts = {
         name: "Banana",
         price: 18000,
         stockCount: 25,
-        barcode: "878655554",
+        barcode: "2000000000022",
         category: "fruits",
         discount: "10% OFF"
     },
@@ -43,7 +43,7 @@ const dealProducts = {
         name: "Orange",
         price: 20000,
         stockCount: 22,
-        barcode: "8991234567891",
+        barcode: "2000000000039",
         category: "fruits"
     },
     strawberry: {
@@ -51,7 +51,7 @@ const dealProducts = {
         name: "Strawberries",
         price: 28000,
         stockCount: 14,
-        barcode: "8993344556688",
+        barcode: "2000000000046",
         category: "fruits",
         discount: "15% OFF"
     },
@@ -60,7 +60,7 @@ const dealProducts = {
         name: "Broccoli",
         price: 15000,
         stockCount: 18,
-        barcode: "8991234567890",
+        barcode: "2000000000053",
         category: "vegetables"
     },
     carrot: {
@@ -68,7 +68,7 @@ const dealProducts = {
         name: "Carrots",
         price: 14000,
         stockCount: 20,
-        barcode: "8997777123456",
+        barcode: "2000000000060",
         category: "vegetables"
     },
     milk: {
@@ -76,7 +76,7 @@ const dealProducts = {
         name: "Fresh Milk",
         price: 18000,
         stockCount: 20,
-        barcode: "13423526346363",
+        barcode: "2000000000077",
         category: "dairy",
         discount: "15% OFF"
     },
@@ -85,7 +85,7 @@ const dealProducts = {
         name: "Cheese",
         price: 35000,
         stockCount: 12,
-        barcode: "8991122334466",
+        barcode: "2000000000084",
         category: "dairy"
     },
     yogurt: {
@@ -93,7 +93,7 @@ const dealProducts = {
         name: "Yogurt",
         price: 22000,
         stockCount: 8,
-        barcode: "8991122334455",
+        barcode: "2000000000091",
         category: "dairy"
     },
     bread: {
@@ -101,7 +101,7 @@ const dealProducts = {
         name: "Whole Grain Bread",
         price: 15000,
         stockCount: 18,
-        barcode: "1234567890123",
+        barcode: "2000000000107",
         category: "bakery",
         discount: "10% OFF"
     },
@@ -110,7 +110,7 @@ const dealProducts = {
         name: "Croissant",
         price: 20000,
         stockCount: 12,
-        barcode: "8998877665544",
+        barcode: "2000000000114",
         category: "bakery"
     },
     orangejuice: {
@@ -118,7 +118,7 @@ const dealProducts = {
         name: "Orange Juice",
         price: 25000,
         stockCount: 10,
-        barcode: "8995544332211",
+        barcode: "2000000000121",
         category: "beverages"
     }
 };
@@ -277,22 +277,22 @@ let searchQuery    = "";
    Sources: unsplash.com */
 var PRODUCT_PHOTO_URLS = {
     /* ── Fruits ── */
-    apple:        "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=600&auto=format&fit=crop&q=80",
-    banana:       "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80",
+    apple:       "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=600&auto=format&fit=crop&q=80",
+    banana:      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80",
+    orange:      "https://images.unsplash.com/photo-1547514701-42782101795e?w=600&auto=format&fit=crop&q=80",
+    strawberry:  "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&auto=format&fit=crop&q=80",
     /* ── Vegetables ── */
-    spinach:      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600&auto=format&fit=crop&q=80",
-    carrot:       "https://images.unsplash.com/photo-1633380110125-f6e685676160?w=600&auto=format&fit=crop&q=80",
-    tomato:       "https://images.unsplash.com/photo-1558818498-28c1e002b655?w=600&auto=format&fit=crop&q=80",
+    broccoli:    "https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?w=600&auto=format&fit=crop&q=80",
+    carrot:      "https://images.unsplash.com/photo-1633380110125-f6e685676160?w=600&auto=format&fit=crop&q=80",
     /* ── Dairy ── */
-    milk:         "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80",
-    yogurt:       "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=80",
+    milk:        "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80",
+    cheese:      "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=600&auto=format&fit=crop&q=80",
+    yogurt:      "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=80",
     /* ── Bakery ── */
-    bread:        "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
-    croissant:    "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80",
-    donut:        "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
+    bread:       "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
+    croissant:   "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80",
     /* ── Beverages ── */
-    orangejuice:  "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&auto=format&fit=crop&q=80",
-    mineralwater: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600&auto=format&fit=crop&q=80"
+    orangejuice: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&auto=format&fit=crop&q=80"
 };
 
 function getProductImageSrc(product) {
@@ -327,6 +327,34 @@ function safeText(str) {
 function gogrocerImgErr(img) {
     img.onerror = null;        // prevent infinite loop
     img.style.display = 'none'; // hide broken img; placeholder shows through
+}
+
+/* =========================
+   BARCODE RENDERING
+   Injects a real EAN-13 SVG barcode into a card element
+   using the JsBarcode library (loaded in index.html).
+========================= */
+function renderBarcodeOnCard(card, barcode) {
+    if (typeof JsBarcode === "undefined") return;
+    var wrap = card.querySelector(".deal-card-barcode-wrap");
+    if (!wrap) return;
+    var svg = wrap.querySelector("svg");
+    if (!svg) return;
+    try {
+        JsBarcode(svg, barcode, {
+            format:       "EAN13",
+            lineColor:    "#110072",
+            width:        1.4,
+            height:       40,
+            displayValue: true,
+            fontSize:     10,
+            margin:       4,
+            background:   "#ffffff"
+        });
+    } catch (e) {
+        wrap.style.display = "none";
+        console.warn("[GoGrocer] JsBarcode render failed for", barcode, e);
+    }
 }
 
 function buildDealCard(product) {
@@ -378,9 +406,22 @@ function buildDealCard(product) {
 
     bodyHtml += '<div class="deal-card-spacer"></div>';
     bodyHtml += '<button type="button" class="add-to-cart">Add to Cart</button>';
+
+    // ── EAN-13 barcode strip ─────────────────────────────
+    if (product.barcode) {
+        bodyHtml += '<div class="deal-card-barcode-wrap" aria-label="Barcode: ' + product.barcode + '">';
+        bodyHtml += '<svg class="deal-card-barcode-svg"></svg>';
+        bodyHtml += '</div>';
+    }
+
     bodyHtml += '</div>'; /* /deal-card-body */
 
     card.innerHTML = imgHtml + bodyHtml;
+
+    if (product.barcode) {
+        renderBarcodeOnCard(card, product.barcode);
+    }
+
     return card;
 }
 

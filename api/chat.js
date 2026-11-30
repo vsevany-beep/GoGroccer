@@ -13,18 +13,18 @@ import { GoogleGenAI } from "@google/genai";
 
 // ── Product catalog (must stay in sync with uts.1.js) ──────────────────
 const PRODUCT_CATALOG = [
-  { id:"apple",       name:"Fuji Apples",       price:30000, stock:10, barcode:"08419247912648", category:"fruits",     discount:"25% OFF" },
-  { id:"banana",      name:"Banana",             price:18000, stock:25, barcode:"878655554",      category:"fruits",     discount:"10% OFF" },
-  { id:"orange",      name:"Orange",             price:20000, stock:22, barcode:"8991234567891",  category:"fruits"                        },
-  { id:"strawberry",  name:"Strawberries",       price:28000, stock:14, barcode:"8993344556688",  category:"fruits",     discount:"15% OFF" },
-  { id:"broccoli",    name:"Broccoli",           price:15000, stock:18, barcode:"8991234567890",  category:"vegetables"                    },
-  { id:"carrot",      name:"Carrots",            price:14000, stock:20, barcode:"8997777123456",  category:"vegetables"                    },
-  { id:"milk",        name:"Fresh Milk",         price:18000, stock:20, barcode:"13423526346363", category:"dairy",      discount:"15% OFF" },
-  { id:"cheese",      name:"Cheese",             price:35000, stock:12, barcode:"8991122334466",  category:"dairy"                         },
-  { id:"yogurt",      name:"Yogurt",             price:22000, stock:8,  barcode:"8991122334455",  category:"dairy"                         },
-  { id:"bread",       name:"Whole Grain Bread",  price:15000, stock:18, barcode:"1234567890123",  category:"bakery",     discount:"10% OFF" },
-  { id:"croissant",   name:"Croissant",          price:20000, stock:12, barcode:"8998877665544",  category:"bakery"                        },
-  { id:"orangejuice", name:"Orange Juice",       price:25000, stock:10, barcode:"8995544332211",  category:"beverages"                     },
+  { id:"apple",       name:"Fuji Apples",       price:30000, stock:10, barcode:"2000000000015", category:"fruits",     discount:"25% OFF" },
+  { id:"banana",      name:"Banana",             price:18000, stock:25, barcode:"2000000000022",      category:"fruits",     discount:"10% OFF" },
+  { id:"orange",      name:"Orange",             price:20000, stock:22, barcode:"2000000000039",  category:"fruits"                        },
+  { id:"strawberry",  name:"Strawberries",       price:28000, stock:14, barcode:"2000000000046",  category:"fruits",     discount:"15% OFF" },
+  { id:"broccoli",    name:"Broccoli",           price:15000, stock:18, barcode:"2000000000053",  category:"vegetables"                    },
+  { id:"carrot",      name:"Carrots",            price:14000, stock:20, barcode:"2000000000060",  category:"vegetables"                    },
+  { id:"milk",        name:"Fresh Milk",         price:18000, stock:20, barcode:"2000000000077", category:"dairy",      discount:"15% OFF" },
+  { id:"cheese",      name:"Cheese",             price:35000, stock:12, barcode:"2000000000084",  category:"dairy"                         },
+  { id:"yogurt",      name:"Yogurt",             price:22000, stock:8,  barcode:"2000000000091",  category:"dairy"                         },
+  { id:"bread",       name:"Whole Grain Bread",  price:15000, stock:18, barcode:"2000000000107",  category:"bakery",     discount:"10% OFF" },
+  { id:"croissant",   name:"Croissant",          price:20000, stock:12, barcode:"2000000000114",  category:"bakery"                        },
+  { id:"orangejuice", name:"Orange Juice",       price:25000, stock:10, barcode:"2000000000121",  category:"beverages"                     },
 ];
 
 // ── System instruction ─────────────────────────────────────────────────
