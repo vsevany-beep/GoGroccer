@@ -533,17 +533,11 @@ a {
     flex-shrink: 0;
 }
 
-.deal-card-img-wrap img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 10px;
-}
+
 
 /* Fallback placeholder keeps the same 1:1 box */
 .deal-card-placeholder {
+    /* Sits behind the <img> inside .deal-card-img-wrap */
     position: absolute;
     inset: 0;
     display: flex;
@@ -551,6 +545,19 @@ a {
     justify-content: center;
     font-size: 52px;
     line-height: 1;
+    z-index: 0;
+}
+
+/* Real photo sits on top of placeholder */
+.deal-card-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+    z-index: 1;
+    background-color: #f8f8f8;
 }
 
 /* ── Card content area ── */
@@ -1976,4 +1983,420 @@ a {
 .deal-card-stock--low {
     background-color: #fff3cd;
     color: #856404;
+}
+
+/* ========================================
+   NAV USER PROFILE  (populated by auth.js mountNavUser)
+======================================== */
+
+/* Container that sits in the right slot of the navbar */
+.nav-user-area {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* The inner row: avatar · name · logout */
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Circular avatar photo */
+.nav-user__photo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #f4cf00;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Fallback initials circle when no photo */
+.nav-user__initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #f4cf00;
+    background-color: #29209a;
+    color: #f4cf00;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* First-name link */
+.nav-user__name {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.nav-user__name:hover {
+    color: #f4cf00;
+}
+
+/* Log out button */
+.nav-logout-btn {
+    padding: 7px 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 7px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.nav-logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Mobile: collapse to just avatar + logout; hide the name */
+@media (max-width: 600px) {
+    .nav-user__name {
+        display: none;
+    }
+    .nav-logout-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   CART — quantity display span
+======================================== */
+
+/* The span between − and + buttons that shows the number */
+.quantity-controls > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 36px;
+    color: #110072;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ========================================
+   PAYMENT RECEIPT  (injected by receipt.js into #receipt-view)
+======================================== */
+
+.receipt-wrap {
+    margin-top: 32px;
+}
+
+.receipt-card {
+    max-width: 640px;
+    margin: 0 auto 24px;
+    padding: 0;
+    border: 1px solid #ddd8f0;
+    border-radius: 16px;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(17, 0, 114, 0.10);
+    text-align: left;
+    font-size: 14px;
+}
+
+/* ── Receipt header band ── */
+.receipt-header {
+    padding: 28px 32px 22px;
+    background-color: #110072;
+    color: #ffffff;
+    text-align: center;
+}
+
+.receipt-logo {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.receipt-logo span {
+    color: #f4cf00;
+}
+
+.receipt-store-tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 16px;
+}
+
+.receipt-demo-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 50px;
+    background-color: #f4cf00;
+    color: #110072;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.receipt-demo-note {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.5;
+}
+
+/* ── Meta rows ── */
+.receipt-meta {
+    padding: 20px 32px;
+    border-bottom: 1px solid #eeeaf8;
+    display: grid;
+    gap: 10px;
+}
+
+.receipt-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.receipt-meta-label {
+    color: #888;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+.receipt-meta-value {
+    color: #110072;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* ── Item table ── */
+.receipt-items-wrap {
+    padding: 0 32px;
+    overflow-x: auto;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 16px 0;
+}
+
+.receipt-th {
+    padding: 10px 8px;
+    border-bottom: 2px solid #110072;
+    color: #110072;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.receipt-th--name  { text-align: left; }
+.receipt-th--qty   { text-align: center; width: 48px; }
+.receipt-th--price { text-align: right; width: 100px; }
+.receipt-th--total { text-align: right; width: 100px; }
+
+.receipt-td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0edf7;
+    color: #333;
+    vertical-align: middle;
+}
+
+.receipt-td--name  { text-align: left; }
+.receipt-td--qty   { text-align: center; color: #110072; font-weight: 700; }
+.receipt-td--price { text-align: right; color: #526358; }
+.receipt-td--total { text-align: right; color: #110072; font-weight: 700; }
+
+.receipt-item-row:last-child .receipt-td {
+    border-bottom: none;
+}
+
+/* ── Totals block ── */
+.receipt-totals {
+    padding: 16px 32px;
+    border-top: 2px solid #eeeaf8;
+    display: grid;
+    gap: 8px;
+}
+
+.receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    color: #526358;
+}
+
+.receipt-total-row--discount {
+    color: #218838;
+    font-weight: 600;
+}
+
+.receipt-total-row--grand {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 2px solid #110072;
+    color: #110072;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+/* ── Payment status ── */
+.receipt-status {
+    padding: 16px 32px;
+    text-align: center;
+}
+
+.receipt-paid-badge {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 50px;
+    background-color: #d4edda;
+    color: #155724;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* ── Action buttons row ── */
+.receipt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 32px 28px;
+    border-top: 1px solid #eeeaf8;
+}
+
+.receipt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease,
+                transform 0.15s ease;
+}
+
+.receipt-btn:hover {
+    transform: translateY(-1px);
+}
+
+.receipt-btn--download {
+    background-color: #110072;
+    color: #ffffff;
+}
+
+.receipt-btn--download:hover {
+    background-color: #29209a;
+}
+
+.receipt-btn--print {
+    background-color: #f4f1e9;
+    color: #110072;
+    border: 1.5px solid #d9d4eb;
+}
+
+.receipt-btn--print:hover {
+    background-color: #eae6f5;
+}
+
+.receipt-btn--continue {
+    background-color: #f4cf00;
+    color: #110072;
+}
+
+.receipt-btn--continue:hover {
+    background-color: #ffe234;
+}
+
+/* Mobile receipt */
+@media (max-width: 600px) {
+    .receipt-header {
+        padding: 22px 20px 18px;
+    }
+    .receipt-meta,
+    .receipt-items-wrap,
+    .receipt-totals,
+    .receipt-status,
+    .receipt-actions {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    .receipt-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .receipt-btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   PRINT STYLES
+   When the user clicks Print, only the receipt
+   card is visible — everything else is hidden.
+======================================== */
+@media print {
+    body > *:not(main) { display: none !important; }
+    main > *:not(#exit-view) { display: none !important; }
+    #exit-view { display: block !important; }
+    #exit-qr,
+    .exit-instructions,
+    .exit-details,
+    .new-shopping-btn,
+    .success-icon,
+    #exit-view h2 { display: none !important; }
+
+    .receipt-actions { display: none !important; }
+
+    .receipt-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .receipt-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .receipt-demo-badge,
+    .receipt-paid-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Receipt logo dot colour */
+.receipt-logo-dot {
+    color: #f4cf00;
 }

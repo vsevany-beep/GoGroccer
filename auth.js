@@ -34,12 +34,13 @@ import { getFirestore,
        Use environment variables or a .env file.
    ============================================================ */
 const firebaseConfig = {
-    apiKey:            "REPLACE_WITH_YOUR_API_KEY",
-    authDomain:        "REPLACE_WITH_YOUR_AUTH_DOMAIN",
-    projectId:         "REPLACE_WITH_YOUR_PROJECT_ID",
-    storageBucket:     "REPLACE_WITH_YOUR_STORAGE_BUCKET",
-    messagingSenderId: "REPLACE_WITH_YOUR_MESSAGING_SENDER_ID",
-    appId:             "REPLACE_WITH_YOUR_APP_ID"
+    apiKey:            "AIzaSyDm-Py4WU1E26I9ZBKE270YPS7pW8XeLgA",
+    authDomain:        "gogrocer-195c8.firebaseapp.com",
+    projectId:         "gogrocer-195c8",
+    storageBucket:     "gogrocer-195c8.firebasestorage.app",
+    messagingSenderId: "794423804023",
+    appId:             "1:794423804023:web:84d7ee1abc5a16eddec672",
+    measurementId:     "G-ZBQTKBB2HE"
 };
 
 /* ── Initialize Firebase ── */

@@ -276,18 +276,23 @@ let searchQuery    = "";
 /* Real product photographs — Unsplash (free to use under Unsplash Licence)
    Sources: unsplash.com */
 var PRODUCT_PHOTO_URLS = {
-    apple:       "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=600&auto=format&fit=crop&q=80",
-    banana:      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80",
-    orange:      "https://images.unsplash.com/photo-1547514701-42782101795e?w=600&auto=format&fit=crop&q=80",
-    strawberry:  "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=600&auto=format&fit=crop&q=80",
-    broccoli:    "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600&auto=format&fit=crop&q=80",
-    carrot:      "https://images.unsplash.com/photo-1633380110125-f6e685676160?w=600&auto=format&fit=crop&q=80",
-    milk:        "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80",
-    cheese:      "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=600&auto=format&fit=crop&q=80",
-    yogurt:      "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=80",
-    bread:       "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
-    croissant:   "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80",
-    orangejuice: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&auto=format&fit=crop&q=80"
+    /* ── Fruits ── */
+    apple:        "https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=600&auto=format&fit=crop&q=80",
+    banana:       "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600&auto=format&fit=crop&q=80",
+    /* ── Vegetables ── */
+    spinach:      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600&auto=format&fit=crop&q=80",
+    carrot:       "https://images.unsplash.com/photo-1633380110125-f6e685676160?w=600&auto=format&fit=crop&q=80",
+    tomato:       "https://images.unsplash.com/photo-1558818498-28c1e002b655?w=600&auto=format&fit=crop&q=80",
+    /* ── Dairy ── */
+    milk:         "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=600&auto=format&fit=crop&q=80",
+    yogurt:       "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&auto=format&fit=crop&q=80",
+    /* ── Bakery ── */
+    bread:        "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80",
+    croissant:    "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&auto=format&fit=crop&q=80",
+    donut:        "https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&auto=format&fit=crop&q=80",
+    /* ── Beverages ── */
+    orangejuice:  "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&auto=format&fit=crop&q=80",
+    mineralwater: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600&auto=format&fit=crop&q=80"
 };
 
 function getProductImageSrc(product) {
@@ -317,6 +322,13 @@ function safeText(str) {
         .replace(/>/g, "&gt;");
 }
 
+/* Global onerror handler for product images — avoids nested-quote issues
+   in JS string concatenation. Hides the broken img so the placeholder shows. */
+function gogrocerImgErr(img) {
+    img.onerror = null;        // prevent infinite loop
+    img.style.display = 'none'; // hide broken img; placeholder shows through
+}
+
 function buildDealCard(product) {
     const card = document.createElement("div");
     card.className = "deal-card";
@@ -326,25 +338,34 @@ function buildDealCard(product) {
     const imgSrc   = getProductImageSrc(product);
     const discount = getDiscountLabel(product);
 
-    let html = "";
-
+    // ── Image container (1:1 aspect-ratio box) ──────────────
+    let imgHtml = '<div class="deal-card-img-wrap">';
     if (imgSrc) {
-        html += '<img src="' + imgSrc + '" alt="' + safeText(product.name) + '"'
-              + ' loading="lazy" crossorigin="anonymous"'
-              + ' onerror="this.onerror=null;this.style.display=\'none\';"'
-              + '>';
-    } else {
-        html += '<div class="deal-card-placeholder" aria-hidden="true">'
-              + getCategoryEmoji(product.category) + '</div>';
+        imgHtml += '<img src="' + imgSrc + '"'
+                +  ' alt="' + safeText(product.name) + '"'
+                +  ' loading="lazy"'
+                +  ' crossorigin="anonymous"'
+                +  ' onerror="gogrocerImgErr(this)"'
+                +  '>';
     }
+    imgHtml += '<div class="deal-card-placeholder" aria-hidden="true">'
+            +  getCategoryEmoji(product.category)
+            +  '</div>';   /* always present — hidden by img when it loads */
+    imgHtml += '</div>';   /* /deal-card-img-wrap */
 
-    html += '<h3>' + safeText(product.name) + '</h3>';
+    // ── Card body (flex column, pushes button to bottom) ────
+    let bodyHtml = '<div class="deal-card-body">';
+
+    bodyHtml += '<h3>' + safeText(product.name) + '</h3>';
+
+    bodyHtml += '<div class="deal-card-discount-wrap">';
     if (discount) {
-        html += '<p class="discount">' + discount + '</p>';
+        bodyHtml += '<span class="discount">' + safeText(discount) + '</span>';
     }
-    html += '<p class="price">' + formatPrice(product.price) + '</p>';
+    bodyHtml += '</div>';
 
-    // Stock badge
+    bodyHtml += '<p class="price">' + formatPrice(product.price) + '</p>';
+
     if (typeof product.stockCount === "number") {
         const cls = product.stockCount <= 5
             ? "deal-card-stock deal-card-stock--low"
@@ -352,12 +373,14 @@ function buildDealCard(product) {
         const label = product.stockCount <= 5
             ? "Only " + product.stockCount + " left!"
             : "In stock: " + product.stockCount;
-        html += '<p class="' + cls + '">' + label + '</p>';
+        bodyHtml += '<p class="' + cls + '">' + label + '</p>';
     }
 
-    html += '<button type="button" class="add-to-cart">Add to Cart</button>';
+    bodyHtml += '<div class="deal-card-spacer"></div>';
+    bodyHtml += '<button type="button" class="add-to-cart">Add to Cart</button>';
+    bodyHtml += '</div>'; /* /deal-card-body */
 
-    card.innerHTML = html;
+    card.innerHTML = imgHtml + bodyHtml;
     return card;
 }
 

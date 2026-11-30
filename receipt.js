@@ -99,7 +99,7 @@ function buildReceiptHTML(order, user) {
 
         /* ── Header ── */
         '<div class="receipt-header">' +
-            '<div class="receipt-logo">GoGrocer<span>.</span></div>' +
+            '<div class="receipt-logo">GoGrocer<span class="receipt-logo-dot">.</span></div>' +
             '<p class="receipt-store-tagline">Smart Supermarket Shopping</p>' +
             '<div class="receipt-demo-badge">⚠️ DEMO / SIMULATED PAYMENT RECEIPT</div>' +
             '<p class="receipt-demo-note">' +

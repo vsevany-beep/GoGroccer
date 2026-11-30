@@ -1,0 +1,9 @@
+{
+  "name": "gogrocer-chat-api",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@google/genai": "^1.10.0"
+  },
+  "type": "module"
+}

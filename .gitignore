@@ -24,3 +24,6 @@ yarn-error.log*
 # ── Build output ────────────────────────────────────────────
 dist/
 build/
+
+# Vercel function dependencies (installed by Vercel at build time)
+api/node_modules/
