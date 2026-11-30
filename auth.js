@@ -123,13 +123,22 @@ async function saveOrderToFirestore(order, uid) {
  */
 async function getUserOrders(uid) {
     if (!uid) return [];
-    const q   = query(
+    // Note: combining where() + orderBy() on different fields requires a
+    // composite Firestore index. To avoid that deployment dependency,
+    // we query by uid only and sort client-side instead.
+    const q    = query(
         collection(db, "orders"),
-        where("uid", "==", uid),
-        orderBy("createdAt", "desc")
+        where("uid", "==", uid)
     );
     const snap = await getDocs(q);
-    return snap.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+    const docs = snap.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+    // Sort most-recent first (createdAt ISO string sorts lexicographically)
+    docs.sort(function (a, b) {
+        const ta = a.createdAt || a.savedAt || "";
+        const tb = b.createdAt || b.savedAt || "";
+        return tb.localeCompare(ta);
+    });
+    return docs;
 }
 
 /**

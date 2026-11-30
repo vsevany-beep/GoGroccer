@@ -257,15 +257,38 @@ function showExitQR(order) {
         window.GGReceipt.buildReceiptHTML(order, user);
     }
 
-    /* ── Save order to Firestore (if auth.js is loaded and user signed in) ── */
-    if (window.GGUser && window.GGUser.uid) {
+    /* ── Save order to Firestore ────────────────────────────────── */
+    // Returns a Promise so the payment handler can await completion.
+    // We use onAuthStateChanged to wait for auth resolution instead of
+    // reading auth.currentUser synchronously (which can still be null
+    // while Firebase is restoring the session from IndexedDB).
+    return new Promise(function (resolve) {
         import("./auth.js").then(function (mod) {
-            mod.saveOrderToFirestore(order, window.GGUser.uid)
-               .catch(function (err) {
-                   console.warn("[GoGrocer] Could not save order to Firestore:", err);
-               });
-        }).catch(function () { /* auth.js not configured — silent */ });
-    }
+            // onAuthStateChanged fires immediately with the current user
+            // once Firebase has resolved the auth state — guaranteed non-null
+            // for a signed-in user even on first page load after session restore.
+            const unsubscribe = mod.onAuthChange(function (user) {
+                unsubscribe(); // listen only once
+                if (!user || !user.uid) {
+                    console.warn("[GoGrocer] No signed-in user — order not saved to Firestore.");
+                    resolve({ saved: false, reason: "unauthenticated" });
+                    return;
+                }
+                mod.saveOrderToFirestore(order, user.uid)
+                    .then(function (docId) {
+                        console.info("[GoGrocer] Order saved to Firestore:", docId);
+                        resolve({ saved: true, docId: docId });
+                    })
+                    .catch(function (err) {
+                        console.error("[GoGrocer] Firestore save failed:", err);
+                        resolve({ saved: false, reason: "firestore-error", err: err });
+                    });
+            });
+        }).catch(function (err) {
+            console.error("[GoGrocer] Could not load auth.js:", err);
+            resolve({ saved: false, reason: "auth-module-error", err: err });
+        });
+    });
 }
 
 
@@ -276,7 +299,7 @@ function showExitQR(order) {
 const paymentForm = document.getElementById("payment-form");
 
 if (paymentForm) {
-    paymentForm.addEventListener("submit", function (event) {
+    paymentForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         if (cart.length === 0) {
@@ -313,14 +336,35 @@ if (paymentForm) {
             // Demo only: no real payment is processed.
             localStorage.setItem(ORDER_KEY, JSON.stringify(order));
             localStorage.removeItem(CART_KEY);
-
             cart = [];
             updateBadge();
-            showExitQR(order);
-        } catch (error) {
-            console.error("Unable to save demo order:", error);
-            alert("Could not complete the demo checkout.");
 
+            // Show QR + receipt immediately (good UX), then await Firestore save.
+            const saveResult = await showExitQR(order);
+
+            if (saveResult && saveResult.saved === false) {
+                if (saveResult.reason === "unauthenticated") {
+                    console.warn("[GoGrocer] Order shown but not saved — user not authenticated.");
+                } else {
+                    // Firestore write failed — the QR is already shown, so we
+                    // don't block the user, but we surface a visible warning.
+                    console.error("[GoGrocer] Order display succeeded but Firestore save failed:", saveResult.err);
+                    const exitView = document.getElementById("exit-view");
+                    if (exitView) {
+                        const warn = document.createElement("p");
+                        warn.style.cssText =
+                            "margin:12px 0;padding:10px 14px;border-radius:8px;" +
+                            "background:#fff5e6;color:#a35c00;font-size:13px;text-align:center;";
+                        warn.textContent =
+                            "⚠ Your receipt and QR code are ready, but your order could not " +
+                            "be saved to your account history. Please check your connection.";
+                        exitView.insertBefore(warn, exitView.querySelector(".receipt-wrap") || exitView.lastElementChild);
+                    }
+                }
+            }
+        } catch (error) {
+            console.error("Unable to complete demo checkout:", error);
+            alert("Could not complete the demo checkout. Please try again.");
             payButton.disabled = false;
         }
     });

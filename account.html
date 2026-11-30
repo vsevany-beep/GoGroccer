@@ -247,7 +247,20 @@
         import { requireAuth, mountNavUser, signOutUser, getUserOrders } from "./auth.js";
 
         /* ── Auth guard ── */
+        // Page-level guard: if requireAuth never fires its callback
+        // (e.g. Firebase SDK fails to load or auth times out),
+        // stop the "Loading..." spinner after 20 seconds.
+        var pageLoadGuard = setTimeout(function () {
+            var c = document.getElementById('orders-container');
+            if (c && c.querySelector('.orders-loading')) {
+                c.innerHTML =
+                    '<p class="orders-error">Could not connect to your account. ' +
+                    'Please check your internet connection and refresh the page.</p>';
+            }
+        }, 20000);
+
         requireAuth(async function (user) {
+            clearTimeout(pageLoadGuard);
             mountNavUser(user);
 
             /* Profile */
@@ -276,8 +289,18 @@
             /* ── Load order history ── */
             const container = document.getElementById("orders-container");
 
+            // Safety net: if Firestore never responds, stop the spinner after 15 s.
+            const loadTimeout = setTimeout(function () {
+                if (container.querySelector(".orders-loading")) {
+                    container.innerHTML =
+                        '<p class="orders-error">Order history is taking too long to load. ' +
+                        'Please refresh or check your internet connection.</p>';
+                }
+            }, 15000);
+
             try {
                 const orders = await getUserOrders(user.uid);
+                clearTimeout(loadTimeout);
 
                 if (orders.length === 0) {
                     container.innerHTML =
@@ -290,25 +313,25 @@
                 list.className = "order-list";
 
                 orders.forEach(function (order) {
-                    const date = order.createdAt
-                        ? new Date(order.createdAt).toLocaleDateString("en-GB", {
+                    // Use createdAt if present, fall back to savedAt
+                    const rawDate = order.createdAt || order.savedAt || null;
+                    const date = rawDate
+                        ? new Date(rawDate).toLocaleDateString("en-GB", {
                               day: "2-digit", month: "short", year: "numeric"
-                          }) + " " + new Date(order.createdAt).toLocaleTimeString("en-GB", {
+                          }) + "  " + new Date(rawDate).toLocaleTimeString("en-GB", {
                               hour: "2-digit", minute: "2-digit"
                           })
                         : "—";
-
                     const total = "Rp " + Number(order.total || 0).toLocaleString("id-ID");
-
                     const products = (order.items || [])
-                        .map(function (i) { return i.name + " × " + i.quantity; })
+                        .map(function (i) { return escapeHtml(i.name) + " × " + i.quantity; })
                         .join(", ");
 
                     const item = document.createElement("div");
                     item.className = "order-item";
                     item.innerHTML =
                         '<div class="order-item-header">' +
-                            '<span class="order-item-id">' + escapeHtml(order.orderId || "—") + '</span>' +
+                            '<span class="order-item-id">' + escapeHtml(order.orderId || order.firestoreId || "—") + '</span>' +
                             '<span class="order-paid-badge">✓ PAID (DEMO)</span>' +
                             '<span class="order-item-total">' + total + '</span>' +
                         '</div>' +
@@ -316,18 +339,21 @@
                             '<span class="order-item-date">' + date + '</span>' +
                             '<span class="order-item-method">' + escapeHtml(order.paymentMethod || "—") + '</span>' +
                         '</div>' +
-                        '<p class="order-item-products">' + escapeHtml(products) + '</p>';
-
+                        '<p class="order-item-products">' + products + '</p>';
                     list.appendChild(item);
                 });
 
                 container.replaceChildren(list);
-
             } catch (err) {
+                clearTimeout(loadTimeout);
                 console.error("[GoGrocer] Failed to load orders:", err);
-                container.innerHTML =
-                    '<p class="orders-error">Could not load order history. ' +
-                    'Please check your connection and refresh.</p>';
+                const msg = (err && err.message) ? err.message.toLowerCase() : "";
+                const isIndex = msg.includes("index") || msg.includes("requires an index");
+                container.innerHTML = isIndex
+                    ? '<p class="orders-error">A Firestore index is needed. ' +
+                      'Check the browser console for a direct link to create it, then refresh.</p>'
+                    : '<p class="orders-error">Could not load order history. ' +
+                      'Please check your connection and try again.</p>';
             }
         });
 
